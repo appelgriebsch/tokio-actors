@@ -18,7 +18,7 @@ use std::time::Duration;
 use tokio::sync::Mutex;
 use tokio::time::{sleep, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorHandle, ActorResult, ActorStatus, ActorSystem, ChildEvent, RestartType,
     Shutdown, StopReason,

@@ -59,7 +59,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     /// ```rust
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, Down, DownReason, StopReason,
     /// };
@@ -133,7 +133,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     /// ```rust
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, runtime::ActorConfig, Actor, ActorExt},
     ///     ActorHandle, ActorResult, Down, StopReason,
     /// };
@@ -213,7 +213,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Down,
     /// };
@@ -228,7 +228,7 @@ impl<A: Actor> ActorContext<A> {
     ///     }
     /// }
     ///
-    /// struct Watcher(tokio_actors::ActorHandle<Worker>);
+    /// struct Watcher(beamless::ActorHandle<Worker>);
     ///
     /// impl Actor for Watcher {
     ///     type Message = Option<Down>;
@@ -274,7 +274,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Down,
     /// };
@@ -289,7 +289,7 @@ impl<A: Actor> ActorContext<A> {
     ///     }
     /// }
     ///
-    /// struct Watcher(tokio_actors::ActorHandle<Worker>);
+    /// struct Watcher(beamless::ActorHandle<Worker>);
     ///
     /// impl Actor for Watcher {
     ///     type Message = Option<Down>;

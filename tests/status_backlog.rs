@@ -14,7 +14,7 @@ use std::task::{Context, Waker};
 
 use tokio::sync::Notify;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };

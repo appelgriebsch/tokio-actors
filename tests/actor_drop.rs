@@ -18,7 +18,7 @@ use std::time::Duration;
 use tokio::sync::{mpsc, oneshot};
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorStatus, ActorSystem, ChildEvent, RestartType,
     SpawnError, StopOutcome, StopReason, StreamEvent,

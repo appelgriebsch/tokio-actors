@@ -8,13 +8,13 @@ mod common;
 use std::collections::{BTreeMap, HashMap};
 use std::time::Duration;
 
-use tokio::sync::mpsc;
-use tokio_actors::telemetry::{Filter, Scope};
-use tokio_actors::{
+use beamless::telemetry::{Filter, Scope};
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, ActorSystem, AliasError, AliasOptions, PgScope, StopReason,
     StreamEvent,
 };
+use tokio::sync::mpsc;
 use tokio_stream::StreamExt;
 
 type Row = (&'static str, &'static str, bool);

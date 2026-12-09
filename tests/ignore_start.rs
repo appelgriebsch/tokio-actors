@@ -17,15 +17,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::sync::{mpsc, oneshot, Semaphore};
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     AutoShutdown, ChildCounts, ChildEvent, DownReason, LinkExit, RestartStrategy, RestartType,
     SpawnError, StopReason, SupervisionAction, SupervisionConfig, SupervisionError, SupervisorRef,
     SupervisorRefError,
 };
-use tokio_actors::{ActorError, ActorHandle, ActorResult, ActorSystem};
+use beamless::{ActorError, ActorHandle, ActorResult, ActorSystem};
+use tokio::sync::{mpsc, oneshot, Semaphore};
+use tokio::time::timeout;
 
 /// A run index no run reaches: the actor never ignores.
 const NEVER: usize = usize::MAX;

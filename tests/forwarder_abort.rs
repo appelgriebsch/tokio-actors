@@ -24,7 +24,7 @@ use std::time::Duration;
 use futures_core::Stream;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, SpawnError, StopReason, StreamEvent,
 };

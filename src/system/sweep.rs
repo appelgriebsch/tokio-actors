@@ -502,7 +502,7 @@ impl ActorSystem {
                 let elapsed_ms = elapsed.as_millis() as u64;
                 let threshold_ms = threshold.as_millis() as u64;
                 let fields = crate::telemetry::LogFields::of(turn.identity(mode), system_name);
-                caught_log!(warn, target: "tokio_actors::system",
+                caught_log!(warn, target: "beamless::system",
                     actor_id = %id,
                     actor_name = fields.name(),
                     incarnation = fields.incarnation(),

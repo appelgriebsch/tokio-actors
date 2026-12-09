@@ -15,7 +15,7 @@ use std::time::Duration;
 
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorResult, ActorSystem, RestartType, Shutdown, StopReason,
 };
@@ -192,7 +192,7 @@ impl Actor for Top {
 struct Rig {
     sys: Arc<ActorSystem>,
     tape: Tape,
-    top: tokio_actors::ActorHandle<Top>,
+    top: beamless::ActorHandle<Top>,
     mid: String,
 }
 

@@ -176,9 +176,9 @@ impl<'a, A: Actor> Sys<'a, A> {
     /// use std::time::Duration;
     ///
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::actor::context::ActorContext;
-    /// use tokio_actors::sys::{DebugEvent, Install};
-    /// use tokio_actors::{Actor, ActorExt, ActorResult};
+    /// use beamless::actor::context::ActorContext;
+    /// use beamless::sys::{DebugEvent, Install};
+    /// use beamless::{Actor, ActorExt, ActorResult};
     ///
     /// struct Echo;
     ///

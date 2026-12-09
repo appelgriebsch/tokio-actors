@@ -15,7 +15,7 @@ use std::time::Duration;
 
 use tokio::time::{sleep, timeout};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorResult, ActorStatus, ActorSystem, AskError, ChildEvent,
     RestartType, StopReason, SupervisionAction, SupervisionError,
@@ -144,8 +144,8 @@ impl Actor for Top {
 }
 
 struct SubjectRig {
-    top: tokio_actors::ActorHandle<Top>,
-    child: tokio_actors::ActorHandle<Subject>,
+    top: beamless::ActorHandle<Top>,
+    child: beamless::ActorHandle<Subject>,
     on_stopped_ran: Arc<AtomicBool>,
     events: Events,
 }
@@ -347,9 +347,9 @@ impl Actor for Root {
 }
 
 struct MidRig {
-    root: tokio_actors::ActorHandle<Root>,
-    mid: tokio_actors::ActorHandle<Mid>,
-    leaf: tokio_actors::ActorHandle<Leaf>,
+    root: beamless::ActorHandle<Root>,
+    mid: beamless::ActorHandle<Mid>,
+    leaf: beamless::ActorHandle<Leaf>,
     armed: Arc<AtomicBool>,
     on_stopped_ran: Arc<AtomicBool>,
     leaf_events: Events,
@@ -505,7 +505,7 @@ impl Actor for Deleter {
 }
 
 struct DeleterRig {
-    deleter: tokio_actors::ActorHandle<Deleter>,
+    deleter: beamless::ActorHandle<Deleter>,
     armed: Arc<AtomicBool>,
     stopped_with: Arc<Mutex<Option<StopReason>>>,
 }
@@ -665,13 +665,13 @@ impl Actor for Pipeline {
             finished: finished.clone(),
         })
         .named(uname("collector"))
-        .shutdown(tokio_actors::Shutdown::Timeout(Duration::from_secs(60)))
+        .shutdown(beamless::Shutdown::Timeout(Duration::from_secs(60)))
         .await
         .expect("the collector starts");
         let tx = self.tx.take().expect("one start");
         ctx.spawn_child(move || Producer { tx: tx.clone() })
             .named(uname("producer"))
-            .shutdown(tokio_actors::Shutdown::Timeout(Duration::from_secs(60)))
+            .shutdown(beamless::Shutdown::Timeout(Duration::from_secs(60)))
             .await
             .expect("the producer starts");
         Ok(())

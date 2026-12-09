@@ -6,9 +6,9 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::telemetry::{EventKind, KindSet, TelemetryEvent};
-use tokio_actors::{Actor, ActorConfig, ActorExt, ActorResult, ActorSystem};
+use beamless::actor::context::ActorContext;
+use beamless::telemetry::{EventKind, KindSet, TelemetryEvent};
+use beamless::{Actor, ActorConfig, ActorExt, ActorResult, ActorSystem};
 
 fn system() -> Arc<ActorSystem> {
     ActorSystem::create(format!("telemetry-handlers-{}", uuid::Uuid::new_v4())).unwrap()

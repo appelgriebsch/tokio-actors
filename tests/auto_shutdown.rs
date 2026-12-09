@@ -18,13 +18,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::sync::{mpsc, Notify, Semaphore};
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorId, ActorResult, ActorSystem, AutoShutdown, ChildEvent,
     RestartType, SpawnError, StopReason, SupervisionAction, SupervisionConfig,
 };
+use tokio::sync::{mpsc, Notify, Semaphore};
+use tokio::time::timeout;
 
 /// Bounds every wait, so a hang fails the test.
 const BOUND: Duration = Duration::from_secs(20);

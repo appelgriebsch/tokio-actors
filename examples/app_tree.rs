@@ -3,8 +3,8 @@
 
 use std::sync::Arc;
 
-use tokio_actors::application::{AppRoot, Application, Applications, StartError};
-use tokio_actors::{
+use beamless::application::{AppRoot, Application, Applications, StartError};
+use beamless::{
     Actor, ActorContext, ActorExt, ActorResult, ActorSystem, RestartType, SupervisionConfig,
 };
 

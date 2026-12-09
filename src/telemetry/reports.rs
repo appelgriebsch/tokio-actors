@@ -4,13 +4,13 @@
 //! subscriber takes its target and level. The `format_status` call a crash
 //! report makes is a turn of kind `Sys` like any other.
 //!
-//! * `tokio_actors::crash`, error: an actor that ends with a failure or with
+//! * `beamless::crash`, error: an actor that ends with a failure or with
 //!   its supervisor's death (`proc_lib` crash report, `gen_server`
 //!   termination report). A killed actor runs no code and is not reported.
-//! * `tokio_actors::supervisor`, error, field `report`: `child_terminated`
+//! * `beamless::supervisor`, error, field `report`: `child_terminated`
 //!   (supervisor.erl `do_restart`), `start_error` (a child that fails to
 //!   start), `reached_max_restart_intensity`, and `shutdown_error`.
-//! * `tokio_actors::supervisor`, field `report` `progress`: info for every
+//! * `beamless::supervisor`, field `report` `progress`: info for every
 //!   automatic restart, debug for a `spawn_child` or `restart_child` that
 //!   succeeds (supervisor.erl `progress` reports).
 
@@ -25,11 +25,11 @@ use crate::types::{ActorId, RestartType, StopReason};
 
 /// The target of a crash report.
 #[allow(dead_code)]
-pub(crate) const CRASH_TARGET: &str = "tokio_actors::crash";
+pub(crate) const CRASH_TARGET: &str = "beamless::crash";
 
 /// The target of the supervisor's reports.
 #[allow(dead_code)]
-pub(crate) const SUPERVISOR_TARGET: &str = "tokio_actors::supervisor";
+pub(crate) const SUPERVISOR_TARGET: &str = "beamless::supervisor";
 
 /// What the report of one crash holds: the actor's formatted state and the
 /// log's entries.
@@ -129,7 +129,7 @@ fn write_crash_log(
 ) {
     let fields = fields.clone().with_sensitive(crash.sensitive);
     caught_log!(error,
-        target: "tokio_actors::crash",
+        target: "beamless::crash",
         report = "crash_report",
         actor_id = %actor_id,
         actor_name = fields.name(),
@@ -198,7 +198,7 @@ pub(crate) fn child_terminated(
     {
         let fields = crate::telemetry::LogFields::of_sensitive(sensitive);
         caught_log!(error,
-            target: "tokio_actors::supervisor",
+            target: "beamless::supervisor",
             report = "child_terminated",
             supervisor = %supervisor,
             child = %child,
@@ -225,7 +225,7 @@ pub(crate) fn start_error(
         let fields = crate::telemetry::LogFields::of_sensitive(sensitive);
         let reason = reason();
         caught_log!(error,
-            target: "tokio_actors::supervisor",
+            target: "beamless::supervisor",
             report = "start_error",
             supervisor = %supervisor,
             child = %child,
@@ -249,7 +249,7 @@ pub(crate) fn reached_max_restart_intensity(
     #[cfg(feature = "tracing")]
     if caught_log!(@enabled ERROR, SUPERVISOR_TARGET) {
         caught_log!(error,
-            target: "tokio_actors::supervisor",
+            target: "beamless::supervisor",
             report = "reached_max_restart_intensity",
             supervisor = %supervisor,
             child = %child,
@@ -278,7 +278,7 @@ pub(crate) fn progress(supervisor: &ActorId, child: &ActorId, incarnation: u64, 
         Progress::Restarted => {
             if caught_log!(@enabled INFO, SUPERVISOR_TARGET) {
                 caught_log!(info,
-                    target: "tokio_actors::supervisor",
+                    target: "beamless::supervisor",
                     report = "progress",
                     supervisor = %supervisor,
                     child = %child,
@@ -290,7 +290,7 @@ pub(crate) fn progress(supervisor: &ActorId, child: &ActorId, incarnation: u64, 
         Progress::Started => {
             if caught_log!(@enabled DEBUG, SUPERVISOR_TARGET) {
                 caught_log!(debug,
-                    target: "tokio_actors::supervisor",
+                    target: "beamless::supervisor",
                     report = "progress",
                     supervisor = %supervisor,
                     child = %child,

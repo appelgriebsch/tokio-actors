@@ -59,7 +59,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, DownReason, LinkExit, StopReason,
     /// };
@@ -130,7 +130,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorConfig, ActorHandle, ActorResult, LinkExit, MailboxConfig,
     /// };
@@ -194,7 +194,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, StopReason,
     /// };
@@ -232,7 +232,7 @@ impl<A: Actor> ActorContext<A> {
     /// let boss = Boss(worker.clone()).spawn().await?;
     /// assert_eq!(boss.send(()).await?, (true, false));
     /// // With the link cancelled, the boss goes on when its worker fails.
-    /// worker.stop(StopReason::Failure(tokio_actors::ActorError::user("boom"))).await?;
+    /// worker.stop(StopReason::Failure(beamless::ActorError::user("boom"))).await?;
     /// assert!(boss.is_alive());
     /// # Ok(())
     /// # }
@@ -265,7 +265,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, LinkExit,
     /// };
@@ -309,7 +309,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, LinkExit,
     /// };
@@ -384,7 +384,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorError, ActorHandle, ActorResult, StopReason,
     /// };

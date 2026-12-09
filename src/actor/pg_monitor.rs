@@ -676,7 +676,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, ActorSystem, GroupChange,
     /// };

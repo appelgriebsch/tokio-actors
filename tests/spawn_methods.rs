@@ -1,7 +1,7 @@
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::actor::{Actor, ActorExt};
-use tokio_actors::system::ActorSystem;
-use tokio_actors::{ActorConfig, ActorResult, SpawnBuilder, SupervisionConfig, SupervisorRef};
+use beamless::actor::context::ActorContext;
+use beamless::actor::{Actor, ActorExt};
+use beamless::system::ActorSystem;
+use beamless::{ActorConfig, ActorResult, SpawnBuilder, SupervisionConfig, SupervisorRef};
 
 #[derive(Debug, Default)]
 struct Ping;

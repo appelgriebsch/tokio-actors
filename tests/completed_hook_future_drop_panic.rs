@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll};
 use std::time::Duration;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, AskError, ChildEvent, RestartType, SpawnError,
     StopReason, SupervisionAction,

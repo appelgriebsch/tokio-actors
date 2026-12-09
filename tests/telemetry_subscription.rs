@@ -3,8 +3,8 @@
 //! end of a subscription with its actor and its system.
 #![cfg(feature = "telemetry")]
 
-use tokio_actors::telemetry::{Filter, Scope, SubscriptionId};
-use tokio_actors::{
+use beamless::telemetry::{Filter, Scope, SubscriptionId};
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorSystem,
 };

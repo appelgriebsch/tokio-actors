@@ -128,7 +128,7 @@ impl ChildLifecycle {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{AutoShutdown, SupervisionConfig};
+/// use beamless::{AutoShutdown, SupervisionConfig};
 ///
 /// let config = SupervisionConfig::one_for_one().with_auto_shutdown(AutoShutdown::AnySignificant);
 /// assert_eq!(config.auto_shutdown, AutoShutdown::AnySignificant);

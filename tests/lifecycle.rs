@@ -1,11 +1,11 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::time::{sleep, timeout};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorStatus, ActorSystem, SendError, Shutdown, StopReason, TrySendError,
 };
+use tokio::time::{sleep, timeout};
 
 /// The longest a wait for a condition may take. It only limits how long a real
 /// hang takes to report; a slow host must not read as one.

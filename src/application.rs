@@ -478,7 +478,7 @@ impl Applications {
     /// A binary awaits it, beside its own stop signal:
     ///
     /// ```no_run
-    /// # use tokio_actors::application::Applications;
+    /// # use beamless::application::Applications;
     /// # async fn signal() {}
     /// # async fn run() -> Result<(), Box<dyn std::error::Error>> {
     /// let apps = Applications::spawn().await?;

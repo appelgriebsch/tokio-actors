@@ -23,8 +23,8 @@ use std::future::Future;
 use std::sync::Condvar;
 use std::task::Poll;
 
+use beamless::{ActorStatus, SpawnError};
 use tokio::sync::Notify;
-use tokio_actors::{ActorStatus, SpawnError};
 
 // ---------------------------------------------------------------------------
 // Hang bounds and gates

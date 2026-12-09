@@ -21,12 +21,12 @@ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::time::{sleep, timeout, Instant};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorSystem, ChildEvent, RestartType,
     Shutdown, SpawnError, StopReason, SupervisionAction, SupervisionConfig, SupervisionError,
 };
+use tokio::time::{sleep, timeout, Instant};
 
 // ---------------------------------------------------------------------------
 // Timing and names

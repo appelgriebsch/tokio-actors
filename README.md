@@ -1,26 +1,26 @@
-# Tokio Actors
+# Beamless
 
-[![Crates.io](https://img.shields.io/crates/v/tokio-actors.svg)](https://crates.io/crates/tokio-actors)
-[![Documentation](https://docs.rs/tokio-actors/badge.svg)](https://docs.rs/tokio-actors)
-[![CI](https://github.com/uwejan/tokio-actors/workflows/CI/badge.svg)](https://github.com/uwejan/tokio-actors/actions)
+[![Crates.io](https://img.shields.io/crates/v/beamless.svg)](https://crates.io/crates/beamless)
+[![Documentation](https://docs.rs/beamless/badge.svg)](https://docs.rs/beamless)
+[![CI](https://github.com/uwejan/beamless/workflows/CI/badge.svg)](https://github.com/uwejan/beamless/actions)
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
 [![Rust Version](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 **An OTP-style actor runtime for Rust: supervision, lifecycle and crash semantics traced to Erlang/OTP, with the known departures listed, running as zero-ceremony Tokio tasks.**
 
-Tokio Actors is an actor framework for Rust developers who want Erlang/OTP-style failure handling without the ceremony. Every actor's run loop is a dedicated `tokio::task` on your runtime. No custom schedulers, no macros, no hidden magic. What sets it apart is what happens when things go wrong: supervision, restarts, and cleanup are traced to Erlang/OTP's documented semantics; the departures known so far are listed below.
+Beamless is an actor framework for Rust developers who want Erlang/OTP-style failure handling without the ceremony. Every actor's run loop is a dedicated `tokio::task` on your runtime. No custom schedulers, no macros, no hidden magic. What sets it apart is what happens when things go wrong: supervision, restarts, and cleanup are traced to Erlang/OTP's documented semantics; the departures known so far are listed below.
 
 ---
 
 ## Why OTP's Failure Semantics Matter
 
-The actor model's production value was never the mailbox API. It is the failure semantics. Erlang/OTP's "let it crash" philosophy works because the runtime makes hard guarantees: every process death produces an exit signal that cannot be lost, supervisors stop and restart children in a documented order, cleanup (`terminate/2`) runs even when the process is dying from an exception, and a supervisor that exhausts its restart budget escalates with a reason its own parent knows how to interpret. Tokio Actors is built for the failure semantics: the supervision and lifecycle behavior is traced to Erlang/OTP's documented behavior (`gen_server`, `supervisor`), and the known departures are listed under Liveness Model below. When the docs here say a child restarts, that holds under a real crash - a panicking handler, not just a polite `Err`.
+The actor model's production value was never the mailbox API. It is the failure semantics. Erlang/OTP's "let it crash" philosophy works because the runtime makes hard guarantees: every process death produces an exit signal that cannot be lost, supervisors stop and restart children in a documented order, cleanup (`terminate/2`) runs even when the process is dying from an exception, and a supervisor that exhausts its restart budget escalates with a reason its own parent knows how to interpret. Beamless is built for the failure semantics: the supervision and lifecycle behavior is traced to Erlang/OTP's documented behavior (`gen_server`, `supervisor`), and the known departures are listed under Liveness Model below. When the docs here say a child restarts, that holds under a real crash - a panicking handler, not just a polite `Err`.
 
 ## The Guarantees
 
 What happens when things go wrong. Every row is exercised by the test suite (see [Testing](#testing)):
 
-| Failure semantic | tokio-actors guarantee |
+| Failure semantic | beamless guarantee |
 |---|---|
 | Panic in a handler | Caught at the callback boundary; the actor stops with `StopReason::Failure(ActorError::Panic)` and `on_stopped` still runs with that reason (gen_server terminate-on-exception parity) |
 | Death notification | A runner task in the supervisor's death plane awaits the child's task and records its fate, and the supervisor's run loop delivers a `ChildEvent` to `on_child_stopped` for every child death that ends before the supervisor's message loop ends; a death still pending when the supervisor itself stops for any reason other than `Kill` is delivered once before `on_stopped` with `SupervisionAction::SupervisorStopping`, and one stopped with `Kill` delivers none. A child the supervisor's own teardown stops is not reported to `on_child_stopped`; with the `tracing` feature its end is logged as an error when it is not orderly |
@@ -34,7 +34,7 @@ What happens when things go wrong. Every row is exercised by the test suite (see
 
 **Pairing rule.** A parent's `Shutdown` covers its children only when it is at least the sum of their stop budgets (each child's `Shutdown`, plus its kill grace, plus the short wait that confirms an abort), or the largest of them for a `SimpleOneForOne` pool. A root supervisor stopped by `ActorSystem::shutdown` gets `per_actor_timeout` (5 s by default) for its whole teardown. A shorter window escalates the parent to `Kill`, and its children still running then take the path of a killed supervisor's children: workers that do not trap exits receive `Kill`, and a child that is itself a supervisor, or a worker that traps exits, stops in order within its own `Shutdown`. Erlang/OTP states a stronger rule for supervisor children: "If the child process is another supervisor, the shutdown time must be set to infinity to give the subtree ample time to shut down." (`supervisor` documentation, child specification).
 
-**Limits.** Panic capture requires unwinding: `panic = "abort"` builds have no in-process supervision (the process dies). A handler stuck at an `.await` point is force-killable, but a non-yielding busy loop is beyond even task abort; it surfaces as a typed `SupervisionError::ChildUnresponsive` after a bounded wait instead of hanging the supervisor: from a manual stop, and as the stop reason of a supervisor whose pending group restart can only go on through it. With the `tracing` feature, each verdict logs one warning when it is made, once per incarnation whichever route reaches it: the child's stop ladder, or a restart attempt's, `terminate_child`'s or `spawn_child`'s wait for the subtree that incarnation left running. Where a call waits for the child, the same verdict also reaches it as `ChildUnresponsive`, and where none does (a restart attempt, or a supervisor's own teardown) the child is not restarted while it lives. A restart attempt whose wait for the previous incarnation's subtree expires instead stops its supervisor, with that `ChildUnresponsive` as its failure, so the supervisor's own parent decides. A bare `stop()` can be vetoed by `pre_stop` indefinitely, and once it is accepted nothing escalates it; `stop_within` is the bounded form. A stop that reaches a child still initializing under `Shutdown::Infinity` without a `start_timeout` waits for its initialization without a bound. `Shutdown::Infinity` children can stall a group restart indefinitely, matching OTP's own infinity semantics. A child factory that never returns blocks its supervisor, as an OTP start function that never returns blocks its supervisor. And there is no distribution layer by design: tokio-actors is local-first (see [Non-Goals](#non-goals)). Failure semantics traced to OTP are the product, not a stepping stone to a cluster framework.
+**Limits.** Panic capture requires unwinding: `panic = "abort"` builds have no in-process supervision (the process dies). A handler stuck at an `.await` point is force-killable, but a non-yielding busy loop is beyond even task abort; it surfaces as a typed `SupervisionError::ChildUnresponsive` after a bounded wait instead of hanging the supervisor: from a manual stop, and as the stop reason of a supervisor whose pending group restart can only go on through it. With the `tracing` feature, each verdict logs one warning when it is made, once per incarnation whichever route reaches it: the child's stop ladder, or a restart attempt's, `terminate_child`'s or `spawn_child`'s wait for the subtree that incarnation left running. Where a call waits for the child, the same verdict also reaches it as `ChildUnresponsive`, and where none does (a restart attempt, or a supervisor's own teardown) the child is not restarted while it lives. A restart attempt whose wait for the previous incarnation's subtree expires instead stops its supervisor, with that `ChildUnresponsive` as its failure, so the supervisor's own parent decides. A bare `stop()` can be vetoed by `pre_stop` indefinitely, and once it is accepted nothing escalates it; `stop_within` is the bounded form. A stop that reaches a child still initializing under `Shutdown::Infinity` without a `start_timeout` waits for its initialization without a bound. `Shutdown::Infinity` children can stall a group restart indefinitely, matching OTP's own infinity semantics. A child factory that never returns blocks its supervisor, as an OTP start function that never returns blocks its supervisor. And there is no distribution layer by design: beamless is local-first (see [Non-Goals](#non-goals)). Failure semantics traced to OTP are the product, not a stepping stone to a cluster framework.
 
 Every actor shares one OS process and one heap: unwinding panics and `Err` stay inside the actor, but a `panic = "abort"` build, a stack overflow, a panic raised while another unwinds, an allocation failure, `std::process::abort` and `std::process::exit` end every actor at once, with no `on_stopped` and no supervisor report. There is no per-actor memory limit; a bounded mailbox caps only the number of messages queued for that actor, not their size. Actors share the runtime's worker threads, so a callback that never yields holds its worker: on a current-thread runtime it delays every task, on a multi-thread runtime it delays the tasks that stay on that worker (see Blocking Work). An actor's own fields are reachable only from its task. A message type must be `Send + 'static`, which still admits shared state such as `Arc<Mutex<T>>`, and handler code can reach statics and thread-locals; state shared that way is shared.
 
@@ -156,7 +156,7 @@ This is the kind of edge-case thinking production systems need.
 ## Quick Start
 
 ```bash
-cargo add tokio-actors
+cargo add beamless
 ```
 
 ### Cargo Features
@@ -170,7 +170,7 @@ cargo add tokio-actors
 Everything else is compiled in every build: actors, supervision, timers, streams, monitors, links, process groups, aliases, requests, state machines, event managers and applications. To build that alone, turn the default features off:
 
 ```bash
-cargo add tokio-actors --no-default-features
+cargo add beamless --no-default-features
 ```
 
 The Turn Watchdog and Telemetry sections below describe the `telemetry` feature, and so do the `subscribe` and `unsubscribe` rows of the ActorContext table and the rows of the ActorSystem table from `set_turn_warning_threshold` to `is_quiescent`. The three telemetry settings of `SystemConfig` are fields of every build and have no effect without the feature.
@@ -178,7 +178,7 @@ The Turn Watchdog and Telemetry sections below describe the `telemetry` feature,
 ### Counter: The Basics
 
 ```rust
-use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};
+use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};
 
 #[derive(Default)]
 struct Counter(i64);
@@ -208,8 +208,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Every spawn starts with `.spawn()` and chains options via `SpawnBuilder`:
 
 ```rust
+use beamless::{actor::ActorExt, ActorConfig, ActorSystem, SupervisionConfig};
 use std::time::Duration;
-use tokio_actors::{actor::ActorExt, ActorConfig, ActorSystem, SupervisionConfig};
 
 // Each spawn below is an alternative. `spawn()` takes the actor by value, so `my_actor` is cloned,
 // and a name is free again when its actor has stopped (`wait_stopped()` has returned).
@@ -240,8 +240,8 @@ A runtime built without the Tokio time driver (`Builder::enable_time` or `enable
 ### Actor Registry (ActorSystem)
 
 ```rust
+use beamless::{ActorSystem, ShutdownPolicy, SystemConfig};
 use std::time::Duration;
-use tokio_actors::{ActorSystem, ShutdownPolicy, SystemConfig};
 
 // Default system (lazy singleton)
 let sys = ActorSystem::default();
@@ -286,11 +286,11 @@ A system stays in the process map of named systems (`get_named`, `all`, `create`
 Supervisors spawn children through their `ActorContext` and automatically handle restarts:
 
 ```rust
-use std::time::Duration;
-use tokio_actors::{
+use beamless::{
     actor::{Actor, ActorExt, context::ActorContext},
     ActorResult, ChildEvent, RestartType, Shutdown, SupervisionConfig,
 };
+use std::time::Duration;
 
 struct MySupervisor;
 
@@ -379,7 +379,7 @@ async fn handle(&mut self, msg: Cmd, ctx: &mut ActorContext<Self>) -> ActorResul
 Panics are crashes, not errors. A panic in `handle` or a lifecycle hook is caught at the callback boundary: the actor stops with `StopReason::Failure(ActorError::Panic)` (running `on_stopped` for post-init crashes, like gen_server's terminate-on-exception), and its supervisor (if any) restarts it per strategy. On the send path the caller reads the panic as an error once the actor's reason is final and its name is free (a `Kill`, an abort or the end of the actor's runtime that ends the actor first reads `ResponseDropped` with the final reason). `AskError` is flat - transport, actor, timeout, and self-call failures are peer variants - and carries `Timeout { enqueued }` from `send_timeout`:
 
 ```rust
-use tokio_actors::{ActorError, AskError};
+use beamless::{ActorError, AskError};
 
 match worker.send(job).await {
     Ok(result) => println!("done: {result:?}"),
@@ -426,7 +426,7 @@ Further limits of the stop and restart paths:
 ### 3-Tier Termination
 
 ```rust
-use tokio_actors::StopReason;
+use beamless::StopReason;
 
 handle.stop(StopReason::Graceful).await?;   // Tier 1: pre_stop can veto
 handle.stop(StopReason::Cancelled).await?;  // Tier 2: non-vetoable, on_stopped runs
@@ -438,8 +438,8 @@ handle.stop(StopReason::Kill).await?;       // Tier 3: not vetoable; no hook beg
 `stop()` raises a stop signal and returns immediately; nothing bounds how long `pre_stop` may veto it, nor, once it is accepted, how long the actor's `on_stopped` and the stop of its children take. `stop_within` bounds the wait and reports how far the escalation ladder had to go:
 
 ```rust
+use beamless::{StopOutcome, StopReason};
 use std::time::Duration;
-use tokio_actors::{StopOutcome, StopReason};
 
 match handle.stop_within(StopReason::Graceful, Duration::from_secs(5)).await? {
     StopOutcome::Graceful => println!("stopped without this call's Kill taking effect"),
@@ -501,8 +501,8 @@ Two actors that `notify` each other from `handle` through full mailboxes wait on
 A priority lane is a second, independent mailbox that four `*_priority` handle methods send on, received ahead of the normal mailbox. There is no default: enable it with an explicit capacity.
 
 ```rust
+use beamless::{actor::ActorExt, ActorConfig};
 use std::time::Duration;
-use tokio_actors::{actor::ActorExt, ActorConfig};
 
 let config = ActorConfig::default().with_priority_lane(16);
 let h = my_actor.spawn().named("worker-1").with_config(config).await?;
@@ -657,8 +657,8 @@ let rows = apps.shutdown().await?;
 ### Timers with Drift Control
 
 ```rust
+use beamless::MissPolicy;
 use tokio::time::Duration;
-use tokio_actors::MissPolicy;
 
 // `msg` is a Copy message value; pass `msg.clone()` for a Clone message that is not Copy, and use `every_with` for one that is not Clone.
 
@@ -702,8 +702,8 @@ let status = handle.get_status().await?;
 Off by default. Turn it on to see how long each actor's current callback (`pre_start`, `on_started`, `handle`, `pre_stop`, `on_child_stopped`, `on_stopped`, `on_idle` or an inline signal map) has been running:
 
 ```rust
+use beamless::{ActorSystem, SystemConfig};
 use std::time::Duration;
-use tokio_actors::{ActorSystem, SystemConfig};
 
 let config = SystemConfig::default().with_turn_warning_threshold(Duration::from_secs(1));
 let sys = ActorSystem::create_with("game", config)?;
@@ -723,7 +723,7 @@ This is observation only: it never interrupts a callback or changes how a stop r
 The `telemetry` module defines typed events about the actors of a system: spawns and refused spawns, starts, stop requests, ends, supervision decisions, restart attempts, kill progress, helper tasks, turns, runs, timer ticks, waiting senders, stuck turns, mailbox backlogs, wait cycles and trace entries, and two about telemetry itself, detached handlers and dropped events. The subject of an event, when it has one, is an `ActorRef`: the actor's id, its incarnation and its ancestors.
 
 ```rust
-use tokio_actors::telemetry::{Filter, KindSet, Scope, TelemetryEvent};
+use beamless::telemetry::{Filter, KindSet, Scope, TelemetryEvent};
 
 // A handler is a plain closure. It must not block: hand slow work to a channel.
 let (tx, mut rx) = tokio::sync::mpsc::channel::<TelemetryEvent<'static>>(1024);
@@ -747,7 +747,7 @@ for record in sys.snapshot() {
 
 **Snapshot, monitor and switches.** `ActorSystem::snapshot()` reads an `ActorRecord` of every registered actor that has not ended without asking any of them, so a stuck actor does not delay it, and `ctx.set_label` names an actor in it. A row also says whether the actor is sensitive (`row.actor.sensitive()`), the size the actor reported for itself with `ctx.set_reported_memory` (its own figure, never measured by the crate) and, while turns are timed, how long its turn in flight has run (`in_turn`) and the kind of the message that turn handles (`turn_message`, for an actor that names its kinds); while turn tracking is on it counts the callbacks the actor has begun (`turns`) and sums the time of those that ended (`busy`). `system_monitor` makes one actor the system's monitor, told about long turns, each with the kind of its message when the actor names kinds, and long mailboxes as the monitor process of `erlang:system_monitor/2` is; a task of the system samples both, so a report comes some time after the crossing. A system has one monitor, held by the actor that installed it: another actor that asks while the holder lives gets `MonitorError::Taken`, where Erlang/OTP's call replaces the monitor, and `clear_system_monitor` is the application's own call. `set_turn_tracking` and `set_wait_cycle_detection` (also `SystemConfig` fields) set the application's own turn timing and wait-cycle search, both off by default; a reader that does not own the system keeps either on with `hold_turn_tracking` or `hold_wait_cycle_detection`, whose hold releases the switch when dropped, and a switch is on while the application's setting is on or any hold lives. `is_quiescent` says whether a system is idle (`None` unless turn tracking is on and stays on during the call).
 
-**Reports.** With the `tracing` feature, log statements about one actor carry `actor_id`, `actor_name`, `incarnation` and `system`, with the exceptions the `telemetry` module's docs name; each actor's task runs inside a debug-level span named `actor`, created at the spawn when a subscriber is interested in it; an actor that ends with a failure, or with its supervisor's death, writes a crash report on the `tokio_actors::crash` target, and a supervisor writes `child_terminated`, `start_error`, `reached_max_restart_intensity` and `progress` reports on the `tokio_actors::supervisor` target, as the reports of Erlang/OTP's supervisor are. When an actor's end came from a `handle` turn that failed and the actor names its kinds with `Actor::MESSAGE_KIND` (a `Behavior` and a `StateMachine` with their own constants; an `EventManager` names its requests itself), the crash report's `last_message` field names the kind of that turn's message, and the `ActorEnded` event carries the same name in its own `last_message` field, which needs the `telemetry` feature and not `tracing`; the same kinds are on each `handle` turn's `TurnFinished` event and on the `sys` log's `MessageIn` entries (where an event a state machine takes from its own queue reads `"step"`), which need the `telemetry` and `sys` features rather than `tracing`. When turn tracking was on as that turn began, the `ActorEnded` event and the crash report also carry `failed_turn`, the number of that failed turn among the callbacks the incarnation began, for an actor that names no kinds too. Every event that names an actor does so with an `ActorRef`, which says whether that actor is sensitive, so code that stores or shows a reason can leave a sensitive actor's out.
+**Reports.** With the `tracing` feature, log statements about one actor carry `actor_id`, `actor_name`, `incarnation` and `system`, with the exceptions the `telemetry` module's docs name; each actor's task runs inside a debug-level span named `actor`, created at the spawn when a subscriber is interested in it; an actor that ends with a failure, or with its supervisor's death, writes a crash report on the `beamless::crash` target, and a supervisor writes `child_terminated`, `start_error`, `reached_max_restart_intensity` and `progress` reports on the `beamless::supervisor` target, as the reports of Erlang/OTP's supervisor are. When an actor's end came from a `handle` turn that failed and the actor names its kinds with `Actor::MESSAGE_KIND` (a `Behavior` and a `StateMachine` with their own constants; an `EventManager` names its requests itself), the crash report's `last_message` field names the kind of that turn's message, and the `ActorEnded` event carries the same name in its own `last_message` field, which needs the `telemetry` feature and not `tracing`; the same kinds are on each `handle` turn's `TurnFinished` event and on the `sys` log's `MessageIn` entries (where an event a state machine takes from its own queue reads `"step"`), which need the `telemetry` and `sys` features rather than `tracing`. When turn tracking was on as that turn began, the `ActorEnded` event and the crash report also carry `failed_turn`, the number of that failed turn among the callbacks the incarnation began, for an actor that names no kinds too. Every event that names an actor does so with an `ActorRef`, which says whether that actor is sensitive, so code that stores or shows a reason can leave a sensitive actor's out.
 
 ### Blocking Work
 
@@ -1137,8 +1137,8 @@ Multi-agent AI systems need exactly the guarantees described above. Each agent i
 
 ## Non-Goals
 
-- **Remote messaging**: Tokio Actors is explicitly local (in-process)
-- **Distributed systems**: tokio-actors is local-first and has no networking or clustering layer
+- **Remote messaging**: Beamless is explicitly local (in-process)
+- **Distributed systems**: beamless is local-first and has no networking or clustering layer
 - **Selective receive and shared tables**: see the `otp_map` module page for the substitutes
 - **Proc macros**: We keep it simple, just traits
 

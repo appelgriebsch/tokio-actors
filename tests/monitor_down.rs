@@ -15,7 +15,7 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::{sleep, timeout};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorId, ActorResult, ActorSystem, ChildEvent, Down,
     DownReason, Incarnation, MonitorId, RestartType, StopReason,

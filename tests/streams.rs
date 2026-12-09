@@ -1,10 +1,10 @@
 #![allow(dead_code)]
 
-use tokio::time::{sleep, Duration, Instant};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, StopReason, StreamEvent,
 };
+use tokio::time::{sleep, Duration, Instant};
 use tokio_stream::wrappers::ReceiverStream;
 
 /// The bound on every outcome a test awaits.
@@ -28,7 +28,7 @@ where
 async fn test_cancel_stream() {
     struct CancelActor {
         rx: Option<tokio::sync::mpsc::Receiver<i32>>,
-        stream_id: Option<tokio_actors::StreamId>,
+        stream_id: Option<beamless::StreamId>,
         items: Vec<i32>,
         finished: bool,
     }

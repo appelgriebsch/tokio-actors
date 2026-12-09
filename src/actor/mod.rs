@@ -259,7 +259,7 @@ use std::future::IntoFuture;
 ///
 /// ```compile_fail
 /// // error[E0277]: `Rc<()>` cannot be sent between threads safely
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// struct RcActor(std::rc::Rc<()>);
 ///
@@ -274,7 +274,7 @@ use std::future::IntoFuture;
 /// ```
 ///
 /// ```rust
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// struct ArcActor(std::sync::Arc<()>);
 ///
@@ -299,7 +299,7 @@ use std::future::IntoFuture;
 ///
 /// ```compile_fail
 /// // error[E0477]: the type `&'a str` does not fulfill the required lifetime
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// struct Holder<'a>(std::marker::PhantomData<&'a ()>);
 ///
@@ -314,7 +314,7 @@ use std::future::IntoFuture;
 /// ```
 ///
 /// ```rust
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// struct StaticHolder;
 ///
@@ -338,7 +338,7 @@ use std::future::IntoFuture;
 ///
 /// ```rust
 /// use std::collections::HashMap;
-/// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 ///
 /// enum Dict {
 ///     Put(String, u32),
@@ -432,7 +432,7 @@ pub trait Actor: Sized + Send + 'static {
     /// # Examples
     /// ```rust
     /// use std::time::Duration;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult,
     /// };
@@ -639,8 +639,8 @@ pub trait Actor: Sized + Send + 'static {
     /// handler stops its own actor and returns `Ok` names no message.
     ///
     /// ```
-    /// use tokio_actors::actor::{context::ActorContext, Actor};
-    /// use tokio_actors::ActorResult;
+    /// use beamless::actor::{context::ActorContext, Actor};
+    /// use beamless::ActorResult;
     ///
     /// enum Task {
     ///     Ask(String),
@@ -750,7 +750,7 @@ enum SpawnAck {
 ///
 /// # Examples
 /// ```no_run
-/// # use tokio_actors::{actor::{Actor, ActorExt}, ActorResult, ActorContext};
+/// # use beamless::{actor::{Actor, ActorExt}, ActorResult, ActorContext};
 /// # struct MyActor;
 /// # impl Actor for MyActor {
 /// #     type Message = ();

@@ -10,12 +10,12 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::sync::oneshot;
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ChildEvent, RestartType, StopReason,
 };
+use tokio::sync::oneshot;
+use tokio::time::timeout;
 
 const PROMPT: Duration = Duration::from_secs(20);
 

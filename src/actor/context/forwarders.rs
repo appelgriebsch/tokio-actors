@@ -89,7 +89,7 @@ impl<A: Actor> ActorContext<A> {
                     #[cfg(feature = "tracing")]
                     let fields = self.log_fields();
                     #[cfg(feature = "tracing")]
-                    caught_log!(warn, target: "tokio_actors::actor::context",
+                    caught_log!(warn, target: "beamless::actor::context",
                         actor_id = %self.actor_id(),
                         actor_name = fields.name(),
                         incarnation = fields.incarnation(),
@@ -172,7 +172,7 @@ impl<A: Actor> ActorContext<A> {
             #[cfg(feature = "tracing")]
             let fields = self.log_fields();
             #[cfg(feature = "tracing")]
-            caught_log!(warn, target: "tokio_actors::actor::context",
+            caught_log!(warn, target: "beamless::actor::context",
                 actor_id = %self.actor_id(),
                 actor_name = fields.name(),
                 incarnation = fields.incarnation(),
@@ -600,7 +600,7 @@ impl Drop for RunPanic {
         #[cfg(feature = "tracing")]
         if let Some(payload) = self.payload.take() {
             let fields = crate::telemetry::log_fields(&self.record, None);
-            caught_log!(warn, target: "tokio_actors::actor::context",
+            caught_log!(warn, target: "beamless::actor::context",
                 actor_id = %self.owner,
                 actor_name = fields.name(),
                 incarnation = fields.incarnation(),
@@ -714,7 +714,7 @@ where
         Err(payload) => {
             let panic = payload_into_string(payload);
             #[cfg(feature = "tracing")]
-            caught_log!(warn, target: "tokio_actors::actor::context",
+            caught_log!(warn, target: "beamless::actor::context",
                 actor_id = %handle.id(),
                 panic = %handle.log_fields().panic_text(&panic),
                 "the map of an event subscription panicked; the subscription ends"

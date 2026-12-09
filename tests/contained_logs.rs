@@ -19,7 +19,7 @@ use futures_core::Stream;
 use tokio::sync::Notify;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorResult, StopReason,
 };
@@ -139,8 +139,8 @@ impl Stream for Silent {
 
 struct Never;
 
-impl From<tokio_actors::StreamEvent<()>> for Never {
-    fn from(_: tokio_actors::StreamEvent<()>) -> Self {
+impl From<beamless::StreamEvent<()>> for Never {
+    fn from(_: beamless::StreamEvent<()>) -> Self {
         Never
     }
 }

@@ -90,7 +90,7 @@ use std::time::Duration;
 use tokio::sync::Semaphore;
 use tokio::time::{advance, sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorStatus, ActorSystem, AskError,
     MissPolicy, RecurringId, RestartType, Shutdown, ShutdownPolicy, StopOutcome, StopReason,
@@ -398,11 +398,11 @@ fn assert_no_panic(at: &str) {
 // ---- Paused clock ------------------------------------------------------------
 
 /// Runs `body` on a Tokio runtime whose flavor is chosen by the
-/// `TOKIO_ACTORS_TEST_FLAVOR` environment variable (`current_thread` selects a
+/// `BEAMLESS_TEST_FLAVOR` environment variable (`current_thread` selects a
 /// single-threaded runtime, anything else a multi-threaded one), with its
 /// threads named after the calling test.
 fn run<F: Future<Output = ()>>(workers: usize, body: F) {
-    let runtime = if std::env::var("TOKIO_ACTORS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
+    let runtime = if std::env::var("BEAMLESS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
         tokio::runtime::Builder::new_current_thread()
             .thread_name(owner())
             .enable_all()

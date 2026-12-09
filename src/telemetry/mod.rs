@@ -67,7 +67,7 @@
 //! # The crash report
 //!
 //! With the `tracing` feature, an actor that ends with a failure, or with
-//! its supervisor's death, writes one error line on the `tokio_actors::crash`
+//! its supervisor's death, writes one error line on the `beamless::crash`
 //! target with `report = "crash_report"` and these fields beside the four
 //! below: `reason`, `last_message` (the
 //! kind of the message whose `handle` turn failed), `failed_turn` (that
@@ -101,7 +101,7 @@
 //! `system`. The span is created at the spawn only when a subscriber is
 //! interested in it, and is entered on every poll of the task. The report of
 //! a child that ended unexpectedly while its supervisor stopped it is an
-//! error on the `tokio_actors::supervisor` target, with the `report` field
+//! error on the `beamless::supervisor` target, with the `report` field
 //! `shutdown_error`.
 //!
 //! Crash, supervisor and progress reports are statements of their own: they
@@ -110,7 +110,7 @@
 //! report makes is a turn of kind `Sys` like any other.
 //!
 //! * An actor that ends with a failure, or with the death of its supervisor,
-//!   writes one error on the `tokio_actors::crash` target with its id, name,
+//!   writes one error on the `beamless::crash` target with its id, name,
 //!   incarnation, system, reason, the text its `format_status` returns and
 //!   the entries of its log, as an Erlang/OTP process that crashes writes its
 //!   crash report. When the end came from a `handle` turn that failed (in
@@ -126,7 +126,7 @@
 //!   value. An end by `Graceful`, `ParentRequest` or `Cancelled`, and a
 //!   `Kill`, writes no report, and `format_status` is called for the report only
 //!   when a subscriber takes the target.
-//! * A supervisor writes, on the `tokio_actors::supervisor` target with a
+//! * A supervisor writes, on the `beamless::supervisor` target with a
 //!   `report` field, `child_terminated` for every exit of a permanent child
 //!   and for every exit of a transient or temporary one that is not clean
 //!   ([`StopReason::is_normal`](crate::StopReason::is_normal)), the reading

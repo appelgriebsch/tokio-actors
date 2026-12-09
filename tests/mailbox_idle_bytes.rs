@@ -6,11 +6,11 @@
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use tokio::sync::mpsc;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult,
 };
+use tokio::sync::mpsc;
 
 struct Counting;
 
@@ -91,13 +91,13 @@ async fn an_idle_actor_stays_within_its_budget() {
     drop(channels);
     let before = live();
     let unbounded: Vec<_> = (0..ACTORS)
-        .map(|_| mpsc::unbounded_channel::<tokio_actors::actor::ActorEnvelope<Idle>>())
+        .map(|_| mpsc::unbounded_channel::<beamless::actor::ActorEnvelope<Idle>>())
         .collect();
     let unbounded_bytes = (live() - before) / ACTORS;
     drop(unbounded);
     println!(
         "bare unbounded channel heap bytes (actor envelope): {unbounded_bytes}; envelope size {}",
-        std::mem::size_of::<tokio_actors::actor::ActorEnvelope<Idle>>()
+        std::mem::size_of::<beamless::actor::ActorEnvelope<Idle>>()
     );
 
     println!(

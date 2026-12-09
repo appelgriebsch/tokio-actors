@@ -46,7 +46,7 @@ use std::time::Duration;
 
 use tokio::sync::watch;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, ActorSystem, ChildEvent, RestartType, Shutdown, StopChildOutcome,
     StopReason, SupervisionAction, SupervisionConfig,

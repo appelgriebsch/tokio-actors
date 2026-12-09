@@ -8,10 +8,10 @@
 
 use std::time::Duration;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorHandle, ActorResult, StopReason};
 use tokio::sync::oneshot;
 use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorHandle, ActorResult, StopReason};
 
 const WAIT: Duration = Duration::from_secs(20);
 

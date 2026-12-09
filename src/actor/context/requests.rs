@@ -60,7 +60,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     /// ```rust
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, RequestReply,
     /// };
@@ -144,7 +144,7 @@ impl<A: Actor> ActorContext<A> {
     /// ```rust
     /// use std::time::Duration;
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, AskError, RequestReply,
     /// };
@@ -230,7 +230,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult,
     /// };
@@ -280,7 +280,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult,
     /// };

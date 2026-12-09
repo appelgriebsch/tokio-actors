@@ -86,7 +86,7 @@ pub(crate) struct JoinTicket {
 ///
 /// ```compile_fail
 /// // error[E0277]: the trait bound `ActorContext<MyActor>: Clone` is not satisfied
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// # #[derive(Default)]
 /// # struct MyActor;
@@ -108,7 +108,7 @@ pub(crate) struct JoinTicket {
 /// across await points on any worker thread the runtime chooses.
 ///
 /// ```rust
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// # #[derive(Default)]
 /// # struct MyActor;
@@ -133,7 +133,7 @@ pub(crate) struct JoinTicket {
 ///
 /// ```compile_fail
 /// // error[E0521]: borrowed data escapes outside of method
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// # #[derive(Default)]
 /// # struct MyActor;
@@ -152,7 +152,7 @@ pub(crate) struct JoinTicket {
 /// ```
 ///
 /// ```rust
-/// # use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+/// # use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
 /// #
 /// # #[derive(Default)]
 /// # struct MyActor;
@@ -353,7 +353,7 @@ impl<A: Actor> ActorContext<A> {
 /// # Examples
 /// ```rust,no_run
 /// use tokio::time::Duration;
-/// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, RestartType, Shutdown, SupervisionConfig};
+/// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, RestartType, Shutdown, SupervisionConfig};
 ///
 /// #[derive(Default)]
 /// struct Supervisor;
@@ -432,7 +432,7 @@ thread_local! {
 /// # Examples
 /// ```rust,no_run
 /// use tokio::time::Duration;
-/// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, MissPolicy};
+/// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, MissPolicy};
 ///
 /// #[derive(Default)]
 /// struct MyActor;

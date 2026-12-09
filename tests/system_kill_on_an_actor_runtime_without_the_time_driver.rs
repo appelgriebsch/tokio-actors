@@ -14,7 +14,7 @@ use tokio::runtime::{Builder, Runtime};
 use tokio::sync::Notify;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, handle::ActorHandle, Actor, ActorExt},
     ActorResult, ActorStatus, ActorSystem, StopOutcome, StopReason,
 };

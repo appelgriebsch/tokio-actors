@@ -112,7 +112,7 @@ impl<A: Actor> ActorHandle<A> {
     ///
     /// ```rust
     /// use std::time::Duration;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SendError, StopReason,
     /// };

@@ -8,12 +8,12 @@ use std::sync::Arc;
 use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
-use tokio::runtime::Builder;
-use tokio::sync::Notify;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };
+use tokio::runtime::Builder;
+use tokio::sync::Notify;
 
 /// The longest the end of the target may take: only a hang reaches it.
 const HANG_BOUND: Duration = Duration::from_secs(10);

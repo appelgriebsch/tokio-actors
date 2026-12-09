@@ -61,7 +61,7 @@ struct Capture {
 impl Subscriber for Capture {
     fn enabled(&self, metadata: &Metadata<'_>) -> bool {
         let target = metadata.target();
-        target.starts_with("tokio_actors") && !self.muted.contains(&target)
+        target.starts_with("beamless") && !self.muted.contains(&target)
     }
 
     fn new_span(&self, _attrs: &span::Attributes<'_>) -> span::Id {

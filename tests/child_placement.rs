@@ -14,12 +14,12 @@ use std::task::{Context, Poll, Waker};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use tokio::runtime::{Builder, Handle, Id, Runtime};
-use tokio_actors::{
+use beamless::{
     actor::context::ActorContext, Actor, ActorConfig, ActorExt, ActorHandle, ActorResult,
     ActorSystem, ChildEvent, ChildInfo, RestartType, Shutdown, SpawnError, StopReason,
     SupervisionAction, SupervisionConfig, SupervisionError,
 };
+use tokio::runtime::{Builder, Handle, Id, Runtime};
 
 /// The longest a wait for a condition may take. It only limits how long a real
 /// hang takes to report; a slow host must not read as one.
@@ -156,7 +156,7 @@ impl Drop for Placed {
 /// A runtime of the flavor the suite runs under, for a test that owns its
 /// supervisor's runtime.
 fn flavored_runtime() -> Runtime {
-    if std::env::var("TOKIO_ACTORS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
+    if std::env::var("BEAMLESS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
         Builder::new_current_thread().enable_all().build().unwrap()
     } else {
         Builder::new_multi_thread()
@@ -332,12 +332,8 @@ impl Supervisor {
     fn builder<'a>(
         ctx: &'a mut ActorContext<Self>,
         spec: &Spec,
-    ) -> tokio_actors::ChildSpawnBuilder<
-        'a,
-        Self,
-        impl Fn() -> Worker + Send + Sync + 'static,
-        Worker,
-    > {
+    ) -> beamless::ChildSpawnBuilder<'a, Self, impl Fn() -> Worker + Send + Sync + 'static, Worker>
+    {
         let log = spec.log.clone();
         let tag = spec.tag;
         let built = spec.built.clone();

@@ -21,7 +21,7 @@ use tokio::sync::{oneshot, Notify, Semaphore};
 use tokio::task::JoinHandle;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorId, ActorResult, ActorStatus, ActorSystem, AskError,
     Shutdown, SpawnBuilder, StopReason,

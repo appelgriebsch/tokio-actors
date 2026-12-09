@@ -127,7 +127,7 @@ impl<R> Drop for HeldAnswer<R> {
 fn log_unsealed_answer(panic: Option<String>, owner: &ActorId, record: &IncarnationRef) {
     #[cfg(feature = "tracing")]
     if let Some(panic) = &panic {
-        caught_log!(warn, target: "tokio_actors::actor::runtime",
+        caught_log!(warn, target: "beamless::actor::runtime",
             actor_id = %owner,
             panic = %crate::telemetry::log_fields(record, None).panic_text(panic),
             "dropping a held answer at the end of the actor's task panicked; the panic is contained"

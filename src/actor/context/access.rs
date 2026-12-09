@@ -244,7 +244,7 @@ impl<A: Actor> ActorContext<A> {
     /// `telemetry` feature nothing reads it.
     ///
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor},
     ///     ActorResult,
     /// };
@@ -360,7 +360,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     ///
     /// ```
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{Actor, ActorExt, context::ActorContext},
     ///     ActorResult, StopReason,
     /// };
@@ -433,7 +433,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     ///
     /// ```
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{Actor, ActorExt, context::ActorContext},
     ///     ActorResult, SpawnError,
     /// };

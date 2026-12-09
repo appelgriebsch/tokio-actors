@@ -8,14 +8,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use tokio::sync::Semaphore;
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::sys::{DebugEntry, DebugEvent, DebugOptions, Install, DEFAULT_LOG_CAPACITY};
+use beamless::actor::context::ActorContext;
+use beamless::sys::{DebugEntry, DebugEvent, DebugOptions, Install, DEFAULT_LOG_CAPACITY};
 #[cfg(feature = "telemetry")]
-use tokio_actors::telemetry::{EventKind, KindSet, TelemetryEvent};
-use tokio_actors::{
-    Actor, ActorConfig, ActorError, ActorExt, ActorHandle, ActorResult, ActorSystem,
-};
+use beamless::telemetry::{EventKind, KindSet, TelemetryEvent};
+use beamless::{Actor, ActorConfig, ActorError, ActorExt, ActorHandle, ActorResult, ActorSystem};
+use tokio::sync::Semaphore;
 
 /// The longest a wait for a condition may take. It only limits how long a
 /// real hang takes to report.

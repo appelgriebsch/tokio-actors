@@ -22,7 +22,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, ActorStatus, ActorSystem, StopReason, SystemConfig,
 };
@@ -114,7 +114,7 @@ impl Actor for SlowHandler {
 /// Starts a held turn on `handle` and returns the instant it began, once it
 /// did.
 async fn held_turn(
-    handle: &tokio_actors::ActorHandle<SlowHandler>,
+    handle: &beamless::ActorHandle<SlowHandler>,
     turn: &HeldTurn,
 ) -> std::time::Instant {
     handle.notify(()).await.unwrap();
@@ -125,7 +125,7 @@ async fn held_turn(
 /// that opens the turn when the test ends.
 async fn slow_on(
     sys: &Arc<ActorSystem>,
-) -> (tokio_actors::ActorHandle<SlowHandler>, HeldTurn, OpenOnDrop) {
+) -> (beamless::ActorHandle<SlowHandler>, HeldTurn, OpenOnDrop) {
     let turn = HeldTurn::default();
     let handle = SlowHandler(turn.clone())
         .spawn()
@@ -364,7 +364,7 @@ async fn stuck_actors_lists_an_actor_stuck_in_on_stopped() {
 /// included.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_shared_switch_stays_on_while_anything_holds_it() {
-    use tokio_actors::telemetry::SwitchHold;
+    use beamless::telemetry::SwitchHold;
 
     type Read = fn(&ActorSystem) -> bool;
     type Set = fn(&ActorSystem, bool);
@@ -426,13 +426,13 @@ async fn a_shared_switch_stays_on_while_anything_holds_it() {
 
 /// Keeps a hold of a shared switch in its value and fails at its first
 /// message.
-struct Keeper(#[allow(dead_code)] tokio_actors::telemetry::SwitchHold);
+struct Keeper(#[allow(dead_code)] beamless::telemetry::SwitchHold);
 
 impl Actor for Keeper {
     type Message = ();
     type Response = ();
 
     async fn handle(&mut self, (): (), _ctx: &mut ActorContext<Self>) -> ActorResult<()> {
-        Err(tokio_actors::ActorError::user("the keeper fails"))
+        Err(beamless::ActorError::user("the keeper fails"))
     }
 }

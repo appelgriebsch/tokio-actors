@@ -14,8 +14,8 @@ use std::time::Duration;
 use tokio::sync::{oneshot, Semaphore};
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::telemetry::{EventKind, HookKind, KindSet, TelemetryEvent, TurnOutcome};
-use tokio_actors::{
+use beamless::telemetry::{EventKind, HookKind, KindSet, TelemetryEvent, TurnOutcome};
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorSystem, AutoShutdown, ChildEvent,
     ChildInfo, RestartType, Shutdown, SpawnError, StopReason, SupervisionConfig, SupervisionError,
@@ -1105,7 +1105,7 @@ fn restart_and_delete_errors_map_to_supervision() {
             .start_node("a", RestartType::Transient, NodeCfg::default())
             .await;
         let id = child.id().clone();
-        let missing = tokio_actors::ActorId::from("nobody");
+        let missing = beamless::ActorId::from("nobody");
         let sup = &w.sup;
         let kind = |r: Result<(), SupervisorRefError>| match r {
             Ok(()) => "ok".to_string(),
@@ -1474,7 +1474,7 @@ fn child_info_fields() {
         assert!(!spec.significant);
         assert_eq!(spec.start_timeout, None);
 
-        let nobody = tokio_actors::ActorId::from("nobody");
+        let nobody = beamless::ActorId::from("nobody");
         let missing = w.sup.get_childspec(nobody.clone()).await.err();
         let terminated = w.sup.terminate_child(nobody).await.err();
         assert!(matches!(

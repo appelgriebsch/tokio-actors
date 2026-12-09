@@ -6,9 +6,9 @@
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorConfig, ActorHandle, ActorResult, StopReason, TrySendError};
 use tokio::sync::Notify;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorConfig, ActorHandle, ActorResult, StopReason, TrySendError};
 
 enum Record {
     Event(u64),

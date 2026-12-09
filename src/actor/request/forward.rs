@@ -90,7 +90,7 @@ where
                 .keep_map_panic(panic.clone());
             shared.spend();
             #[cfg(feature = "tracing")]
-            caught_log!(warn, target: "tokio_actors::actor::request",
+            caught_log!(warn, target: "beamless::actor::request",
                 actor_id = %asker.id(),
                 panic = %asker.log_fields().panic_text(&panic),
                 "a request's map function panicked; the actor fails with that panic"

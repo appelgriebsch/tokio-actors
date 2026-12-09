@@ -5,7 +5,7 @@
 use std::future::{Future, IntoFuture};
 use std::task::{Context, Poll, Waker};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, SpawnError,
 };

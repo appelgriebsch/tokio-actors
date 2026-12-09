@@ -10,15 +10,15 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::sync::oneshot;
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, Alias, AliasError, AliasOptions, LinkExit,
     StopReason,
 };
 #[cfg(feature = "telemetry")]
-use tokio_actors::{ActorSystem, SystemConfig};
+use beamless::{ActorSystem, SystemConfig};
+use tokio::sync::oneshot;
+use tokio::time::timeout;
 
 const PROMPT: Duration = Duration::from_secs(20);
 
@@ -121,7 +121,7 @@ impl Actor for Owner {
                 let _ = release.await;
             }
             Msg::Exit(exit) => {
-                assert!(matches!(exit.reason, tokio_actors::DownReason::Stopped(_)));
+                assert!(matches!(exit.reason, beamless::DownReason::Stopped(_)));
                 self.seen.order.lock().unwrap().push("exit".into());
             }
             Msg::Link(peer, priority) => {
@@ -725,7 +725,7 @@ fn an_alias_never_extends_the_actors_life_and_dies_with_its_owner() {
         let stopper = owner.clone();
         drop(owner);
         settle().await;
-        assert_eq!(stopper.status(), tokio_actors::ActorStatus::Running);
+        assert_eq!(stopper.status(), beamless::ActorStatus::Running);
         alias.notify(Msg::Data(1)).await.unwrap();
         assert!(alias.is_active());
         stopper.stop(StopReason::Graceful).await.unwrap();

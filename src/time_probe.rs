@@ -380,7 +380,7 @@ pub(crate) fn runtime_timer_state(rt: &Handle) -> TimerState {
 pub(crate) fn require_runtime_timers(op: &'static str, rt: &Handle) {
     if runtime_timer_state(rt) == TimerState::Missing {
         panic!(
-            "tokio-actors: {op} needs the Tokio time driver on the runtime it places the \
+            "beamless: {op} needs the Tokio time driver on the runtime it places the \
              actor on (Builder::enable_time or enable_all)"
         );
     }
@@ -410,7 +410,7 @@ fn caller_check(op: &'static str, none_is_ok: bool) {
         Ok(rt) => {
             if runtime_timer_state(&rt) == TimerState::Missing {
                 panic!(
-                    "tokio-actors: {op} needs the Tokio time driver on the calling runtime \
+                    "beamless: {op} needs the Tokio time driver on the calling runtime \
                      (Builder::enable_time or enable_all)"
                 );
             }
@@ -418,7 +418,7 @@ fn caller_check(op: &'static str, none_is_ok: bool) {
         Err(_) => {
             if !none_is_ok {
                 panic!(
-                    "tokio-actors: {op} needs a Tokio runtime with the time driver on the \
+                    "beamless: {op} needs a Tokio runtime with the time driver on the \
                      calling thread (Builder::enable_time or enable_all)"
                 );
             }

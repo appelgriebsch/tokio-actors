@@ -1,4 +1,4 @@
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, handle::ActorHandle, Actor, ActorExt},
     ActorResult,
 };
@@ -81,7 +81,7 @@ impl Actor for PingActor {
                     .pong
                     .send(PongMsg::Ping)
                     .await
-                    .map_err(|e| tokio_actors::ActorError::user(format!("{}", e)))?;
+                    .map_err(|e| beamless::ActorError::user(format!("{}", e)))?;
 
                 if matches!(resp, PongResp::Pong) {
                     self.pongs_received += 1;

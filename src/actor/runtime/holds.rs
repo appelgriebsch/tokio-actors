@@ -106,7 +106,7 @@ pub(crate) fn keep_first_of(first: &mut Option<String>, next: Option<String>, ow
 /// keeps an earlier one.
 pub(crate) fn log_discarded(payload: &str, owner: &Owner) {
     #[cfg(feature = "tracing")]
-    caught_log!(warn, target: "tokio_actors::actor::runtime",
+    caught_log!(warn, target: "beamless::actor::runtime",
         actor_id = %owner,
         panic = %owner.fields().panic_text(payload),
         "a drop panicked after an earlier panic of the same step was kept; this panic is discarded"
@@ -162,7 +162,7 @@ impl<T> Drop for CaughtDrop<T> {
         let panic = self.end();
         #[cfg(feature = "tracing")]
         if let Some(payload) = &panic {
-            caught_log!(warn, target: "tokio_actors::actor::runtime",
+            caught_log!(warn, target: "beamless::actor::runtime",
                 actor_id = %self.owner,
                 panic = %self.owner.fields().panic_text(payload),
                 "a drop at the abort or the unwind of the actor's task panicked; the task ends as the abort or the unwind does"
@@ -226,7 +226,7 @@ impl<R: QueueRx> Drop for QueueSlot<R> {
         let panic = self.end(None);
         #[cfg(feature = "tracing")]
         if let Some(payload) = &panic {
-            caught_log!(warn, target: "tokio_actors::actor::runtime",
+            caught_log!(warn, target: "beamless::actor::runtime",
                 actor_id = %self.owner,
                 panic = %self.owner.fields().panic_text(payload),
                 "a drop at the abort or the unwind of the actor's task panicked; the task ends as the abort or the unwind does"
@@ -397,7 +397,7 @@ async fn drain_late<R: QueueRx>(mut late: LateDrain<R>) {
 /// that arrived through a slot reserved before its queue closed.
 pub(crate) fn log_late_drop(payload: &str, owner: &Owner) {
     #[cfg(feature = "tracing")]
-    caught_log!(warn, target: "tokio_actors::actor::runtime",
+    caught_log!(warn, target: "beamless::actor::runtime",
         actor_id = %owner,
         panic = %owner.fields().panic_text(payload),
         "a drop of a value that arrived after its queue closed panicked; the panic is contained"

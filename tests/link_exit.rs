@@ -12,7 +12,7 @@ use std::time::Duration;
 
 use tokio::time::sleep;
 
-use tokio_actors::{
+use beamless::{
     ActorError, ActorId, ActorStatus, ActorSystem, DownReason, RestartType, StopReason,
 };
 
@@ -54,7 +54,7 @@ fn expected(end: End) -> StopReason {
     }
 }
 
-async fn end_it(h: &tokio_actors::ActorHandle<Node>, end: End) {
+async fn end_it(h: &beamless::ActorHandle<Node>, end: End) {
     match end {
         End::Graceful => h.stop(StopReason::Graceful).await.unwrap(),
         End::ParentRequest => h.stop(StopReason::ParentRequest).await.unwrap(),

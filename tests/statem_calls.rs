@@ -4,12 +4,12 @@ use std::future::Future;
 use std::task::Poll;
 use std::time::Duration;
 
-use tokio::sync::{mpsc, oneshot};
-use tokio_actors::actor::{context::ActorContext, ActorExt};
-use tokio_actors::statem::{
+use beamless::actor::{context::ActorContext, ActorExt};
+use beamless::statem::{
     Harness, ReplyTo, StateMachine, StatemActor, StatemContext, StatemEvent, Transition,
 };
-use tokio_actors::{ActorError, ActorHandle, ActorResult, AskError, StopReason};
+use beamless::{ActorError, ActorHandle, ActorResult, AskError, StopReason};
+use tokio::sync::{mpsc, oneshot};
 
 mod common;
 

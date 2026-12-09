@@ -43,8 +43,8 @@ const MIRROR_MARKER: &str = "// ----- the mirrored blocks and their stubs follow
 /// README lines paired with the spelling the mirror uses for them.
 const SPELLED_DIFFERENTLY: &[(&str, &str)] = &[
     (
-        "use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};",
-        "use tokio_actors::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult, StopReason};",
+        "use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};",
+        "use beamless::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult, StopReason};",
     ),
     (
         "    actor::{Actor, ActorExt, context::ActorContext},",
@@ -259,14 +259,14 @@ async fn wait_until(what: &str, mut condition: impl FnMut() -> bool) {
 }
 
 /// Waits until `name` is free in `sys`.
-async fn name_free(sys: &tokio_actors::ActorSystem, name: &str) {
+async fn name_free(sys: &beamless::ActorSystem, name: &str) {
     wait_until("a name to leave the registry", || {
         !sys.registered().iter().any(|n| n == name)
     })
     .await;
 }
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     application::{AppRoot, Application, Applications, StartError},
     event::{EventHandler, EventManager, EventManagerRef, Handled},
@@ -406,7 +406,7 @@ fn strongly_typed() {
 #[test]
 fn quick_start_counter_the_basics_as_written() {
     let _lock = default_system_lock();
-    use tokio_actors::{
+    use beamless::{
         actor::{context::ActorContext, Actor, ActorExt},
         ActorResult, StopReason,
     };
@@ -481,8 +481,8 @@ fn quick_start_counter_the_basics_values() {
 fn quick_start_spawning_actors() {
     let _lock = default_system_lock();
     run_block(async {
+        use beamless::{actor::ActorExt, ActorConfig, ActorSystem, SupervisionConfig};
         use std::time::Duration;
-        use tokio_actors::{actor::ActorExt, ActorConfig, ActorSystem, SupervisionConfig};
 
         // setup: the actor value.
         let my_actor = MyActor;
@@ -562,8 +562,8 @@ fn quick_start_spawning_actors() {
 #[test]
 fn quick_start_actor_registry() {
     run_block(async {
+        use beamless::{ActorSystem, ShutdownPolicy, SystemConfig};
         use std::time::Duration;
-        use tokio_actors::{ActorSystem, ShutdownPolicy, SystemConfig};
 
         // Default system (lazy singleton)
         let sys = ActorSystem::default();
@@ -654,11 +654,11 @@ impl Actor for Worker {
 #[allow(clippy::redundant_closure, clippy::default_constructed_unit_structs)]
 fn core_concepts_supervision() {
     run_block(async {
-        use std::time::Duration;
-        use tokio_actors::{
+        use beamless::{
             actor::{context::ActorContext, Actor, ActorExt},
             ActorResult, ChildEvent, RestartType, Shutdown, SupervisionConfig,
         };
+        use std::time::Duration;
 
         // setup: the second child type, and the `Worker` above.
         struct CacheActor;
@@ -837,7 +837,7 @@ impl Actor for Crashy {
 /// README: "### Crash Semantics": the match, as written, on one function so
 /// that each scenario runs it.
 async fn crash_semantics_block(worker: &ActorHandle<Crashy>, job: Job) {
-    use tokio_actors::{ActorError, AskError};
+    use beamless::{ActorError, AskError};
 
     match worker.send(job).await {
         Ok(result) => println!("done: {result:?}"),
@@ -964,7 +964,7 @@ impl Actor for Tiers {
 #[test]
 fn core_concepts_three_tier_termination() {
     run_block(async {
-        use tokio_actors::StopReason;
+        use beamless::StopReason;
 
         let (events, _seen) = mpsc::unbounded_channel();
         let gate = Arc::new(Notify::new());
@@ -1063,8 +1063,8 @@ fn core_concepts_bounded_stop() {
         // setup: a cooperative actor.
         let handle = Stubborn { veto: false }.spawn().on_system(&sys).await?;
         {
+            use beamless::{StopOutcome, StopReason};
             use std::time::Duration;
-            use tokio_actors::{StopOutcome, StopReason};
 
             match handle
                 .stop_within(StopReason::Graceful, Duration::from_secs(5))
@@ -1086,8 +1086,8 @@ fn core_concepts_bounded_stop() {
         // setup: an actor that vetoes, so the window ends in this call's Kill.
         let handle = Stubborn { veto: true }.spawn().on_system(&sys).await?;
         {
+            use beamless::{StopOutcome, StopReason};
             use std::time::Duration;
-            use tokio_actors::{StopOutcome, StopReason};
 
             match handle
                 .stop_within(StopReason::Graceful, Duration::from_millis(50))
@@ -1263,8 +1263,8 @@ fn core_concepts_message_passing_error_stops_on_every_path() {
 fn core_concepts_priority_lane() {
     let _lock = default_system_lock();
     run_block(async {
+        use beamless::{actor::ActorExt, ActorConfig};
         use std::time::Duration;
-        use tokio_actors::{actor::ActorExt, ActorConfig};
 
         // setup: `my_actor` and `msg`.
         let my_actor = MyActor;
@@ -1458,8 +1458,8 @@ impl Actor for Timed {
                 Ok(())
             }
             TimerMsg::Start => {
+                use beamless::MissPolicy;
                 use tokio::time::Duration;
-                use tokio_actors::MissPolicy;
 
                 // setup: the message the block schedules.
                 let msg = TimerMsg::Tick;
@@ -1632,8 +1632,8 @@ impl Actor for Held {
 #[test]
 fn core_concepts_turn_watchdog() {
     run_block(async {
+        use beamless::{ActorSystem, SystemConfig};
         use std::time::Duration;
-        use tokio_actors::{ActorSystem, SystemConfig};
 
         let config = SystemConfig::default().with_turn_warning_threshold(Duration::from_secs(1));
         let sys = ActorSystem::create_with("watchdog-game", config)?;
@@ -1688,7 +1688,7 @@ fn core_concepts_turn_watchdog() {
 #[test]
 fn core_concepts_telemetry() {
     run_block(async {
-        use tokio_actors::telemetry::{Filter, KindSet, Scope, TelemetryEvent};
+        use beamless::telemetry::{Filter, KindSet, Scope, TelemetryEvent};
 
         // setup: the system, and the channel the subscriber below reports on.
         let sys = ActorSystem::create("telemetry-example")?;
@@ -1703,9 +1703,9 @@ fn core_concepts_telemetry() {
 
         // setup: the actor that subscribes, and its message.
         enum Msg {
-            Event(tokio_actors::telemetry::Delivery),
+            Event(beamless::telemetry::Delivery),
         }
-        struct Watcher(mpsc::UnboundedSender<tokio_actors::telemetry::Delivery>);
+        struct Watcher(mpsc::UnboundedSender<beamless::telemetry::Delivery>);
 
         impl Actor for Watcher {
             type Message = Msg;
@@ -2257,7 +2257,7 @@ fn patterns_via_registries() {
     run_block(async {
         let sys = ActorSystem::create("readme-pattern-via")?;
         // Your own key -> ActorId map; the actors are anonymous.
-        let mut registry: std::collections::HashMap<(&str, u32), tokio_actors::ActorId> =
+        let mut registry: std::collections::HashMap<(&str, u32), beamless::ActorId> =
             std::collections::HashMap::new();
         let a = Summer::default().spawn().on_system(&sys).await?;
         let b = Summer::default().spawn().on_system(&sys).await?;
@@ -2316,7 +2316,7 @@ fn patterns_timer_send_after_and_kill_after() {
         // A send to an actor that has stopped returns Closed.
         assert!(matches!(
             a.notify(1).await,
-            Err(tokio_actors::SendError::Closed)
+            Err(beamless::SendError::Closed)
         ));
 
         // kill_after: sleep, then kill_by_id.
@@ -2938,7 +2938,7 @@ impl Actor for Registrar {
         ctx.spawn_child(Worker::default).named("one").await?;
         ctx.spawn_child(Worker::default)
             .named("two")
-            .restart_type(tokio_actors::RestartType::Temporary)
+            .restart_type(beamless::RestartType::Temporary)
             .await?;
         Ok(())
     }
@@ -3500,7 +3500,7 @@ fn patterns_delivery_at_the_end() {
         // From the return of `on_stopped` on, sends are refused.
         assert!(matches!(
             actor.notify(4).await,
-            Err(tokio_actors::SendError::Closed)
+            Err(beamless::SendError::Closed)
         ));
         assert!(matches!(actor.send(5).await, Err(AskError::Closed)));
         Ok(())

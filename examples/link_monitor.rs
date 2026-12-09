@@ -4,10 +4,10 @@
 
 use std::time::Duration;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorError, ActorHandle, ActorResult, Down, LinkExit, StopReason};
 use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
 use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorError, ActorHandle, ActorResult, Down, LinkExit, StopReason};
 
 /// How long the example waits for any one notice before it gives up.
 const BOUND: Duration = Duration::from_secs(20);

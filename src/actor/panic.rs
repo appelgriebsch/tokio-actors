@@ -524,7 +524,7 @@ pub(crate) fn contain_log(log: impl FnOnce()) {
 /// The environment variable that marks a child process of the unit-test
 /// binary.
 #[cfg(test)]
-const CHILD_PROCESS: &str = "TOKIO_ACTORS_UNIT_TEST_CHILD";
+const CHILD_PROCESS: &str = "BEAMLESS_UNIT_TEST_CHILD";
 
 /// Drops `value` inside a catch. The handlers' captured state is user code, so
 /// its drop never unwinds into the caller; the panic is logged with the
@@ -536,7 +536,7 @@ pub(crate) fn drop_contained<T>(value: T) {
         #[cfg(feature = "tracing")]
         caught_log!(
             warn,
-            target: "tokio_actors::telemetry::handlers",
+            target: "beamless::telemetry::handlers",
             panic = %crate::telemetry::LogFields::foreign().panic_text(&text),
             "the state a telemetry handler captured panicked when it was dropped; the panic is contained"
         );
@@ -556,7 +556,7 @@ pub(crate) fn in_a_child_process(module: &str, name: &str) -> bool {
     if std::env::var_os(CHILD_PROCESS).is_some() {
         return true;
     }
-    let module = module.strip_prefix("tokio_actors::").unwrap_or(module);
+    let module = module.strip_prefix("beamless::").unwrap_or(module);
     let path = format!("{module}::{name}");
     let child = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", &path, "--test-threads", "1"])

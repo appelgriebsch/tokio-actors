@@ -11,7 +11,7 @@ use std::time::Duration;
 use tokio::sync::Notify;
 use tokio::time::{sleep, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorResult, ActorStatus, ActorSystem, ChildEvent, RestartType, Shutdown,
     SpawnError, StopReason, SupervisionConfig,
@@ -158,7 +158,7 @@ impl Actor for Sup {
 }
 
 struct Rig {
-    sup: tokio_actors::ActorHandle<Sup>,
+    sup: beamless::ActorHandle<Sup>,
     sys: Arc<ActorSystem>,
     name: String,
     probe: Arc<Probe>,

@@ -6,11 +6,11 @@ mod common;
 
 use std::time::Duration;
 
-use tokio::sync::oneshot;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult,
 };
+use tokio::sync::oneshot;
 
 enum Msg {
     Block(oneshot::Sender<()>, oneshot::Receiver<()>),

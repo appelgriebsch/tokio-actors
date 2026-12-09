@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use tokio::sync::Barrier;
 
-use tokio_actors::{DownReason, StopReason};
+use beamless::{DownReason, StopReason};
 
 mod common;
 #[path = "common/link_node.rs"]
@@ -22,11 +22,11 @@ use nodes::*;
 const ROUNDS: usize = 20;
 
 fn failed() -> StopReason {
-    StopReason::Failure(tokio_actors::ActorError::user("boom"))
+    StopReason::Failure(beamless::ActorError::user("boom"))
 }
 
 fn linker_failed() -> StopReason {
-    StopReason::Failure(tokio_actors::ActorError::user("linker fails"))
+    StopReason::Failure(beamless::ActorError::user("linker fails"))
 }
 
 /// A links B and ends in the same turn while B's run loop is held: when B

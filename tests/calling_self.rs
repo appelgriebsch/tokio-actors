@@ -18,7 +18,7 @@ use std::time::Duration;
 use tokio::sync::Notify;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     sys::SysError,
     ActorConfig, ActorHandle, ActorResult, AliasOptions, AskError, ChildEvent, RestartType,

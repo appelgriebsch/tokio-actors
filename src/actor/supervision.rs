@@ -487,7 +487,7 @@ impl SupervisionConfig {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::SupervisionConfig;
+    /// use beamless::SupervisionConfig;
     ///
     /// assert!(SupervisionConfig::one_for_one().with_strict_start().strict_start);
     /// assert!(!SupervisionConfig::one_for_one().strict_start);

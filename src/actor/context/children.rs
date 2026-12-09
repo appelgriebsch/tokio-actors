@@ -101,7 +101,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust,no_run
-    /// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, RestartType, SupervisionConfig};
+    /// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, RestartType, SupervisionConfig};
     ///
     /// #[derive(Default)]
     /// struct Supervisor;
@@ -1023,7 +1023,7 @@ where
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, AutoShutdown, RestartType, SupervisionConfig,
     /// };
@@ -1108,7 +1108,7 @@ where
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorError, ActorResult, SpawnError, SupervisionConfig,
     /// };
@@ -1366,7 +1366,7 @@ where
     let drop_panic = release(last);
     #[cfg(feature = "tracing")]
     if let Some(payload) = &drop_panic {
-        caught_log!(warn, target: "tokio_actors::actor::context",
+        caught_log!(warn, target: "beamless::actor::context",
             supervisor = %supervisor,
             child = %child_id,
             incarnation,
@@ -1380,7 +1380,7 @@ where
     };
     #[cfg(feature = "tracing")]
     if let Some(payload) = &other {
-        caught_log!(warn, target: "tokio_actors::actor::context",
+        caught_log!(warn, target: "beamless::actor::context",
             supervisor = %supervisor,
             child = %child_id,
             incarnation,

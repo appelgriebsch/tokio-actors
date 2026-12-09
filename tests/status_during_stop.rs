@@ -3,11 +3,11 @@
 //! actor ended. None waits.
 use std::time::Duration;
 
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };
+use tokio::time::timeout;
 
 const BOUND: Duration = Duration::from_secs(5);
 

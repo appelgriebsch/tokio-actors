@@ -14,7 +14,7 @@
 //! by hand or leaves undriven, so the order of the poll, of the runtime's end
 //! and of the actor's end is fixed by observation. The actor's runtime in the
 //! `Kill` tests follows the flavor variable of the other suites
-//! (`TOKIO_ACTORS_TEST_FLAVOR=current_thread` selects a current-thread
+//! (`BEAMLESS_TEST_FLAVOR=current_thread` selects a current-thread
 //! runtime) and is driven on a thread of its own.
 
 use std::future::Future;
@@ -28,7 +28,7 @@ use std::time::{Duration, Instant};
 
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, ActorStatus, StopOutcome, StopReason,
 };
@@ -144,7 +144,7 @@ fn panic_message(payload: Box<dyn std::any::Any + Send>) -> String {
 fn call_whose_runtime_ended<'a>(
     target: &'a ActorHandle<Veto>,
     counters: &Counters,
-) -> impl Future<Output = Result<StopOutcome, tokio_actors::SendError>> + Send + 'a {
+) -> impl Future<Output = Result<StopOutcome, beamless::SendError>> + Send + 'a {
     let caller_rt = current_thread();
     let mut call = Box::pin(target.stop_within(StopReason::Graceful, LONG_WINDOW));
     {
@@ -169,9 +169,9 @@ fn call_whose_runtime_ended<'a>(
 /// as its message.
 fn poll_without_a_runtime_context<F>(
     call: F,
-) -> Result<Poll<Result<StopOutcome, tokio_actors::SendError>>, String>
+) -> Result<Poll<Result<StopOutcome, beamless::SendError>>, String>
 where
-    F: Future<Output = Result<StopOutcome, tokio_actors::SendError>> + Send,
+    F: Future<Output = Result<StopOutcome, beamless::SendError>> + Send,
 {
     std::thread::scope(|scope| {
         scope
@@ -192,7 +192,7 @@ where
 }
 
 fn assert_panics_for_the_missing_runtime(
-    outcome: Result<Poll<Result<StopOutcome, tokio_actors::SendError>>, String>,
+    outcome: Result<Poll<Result<StopOutcome, beamless::SendError>>, String>,
     why: &str,
 ) {
     let message = match outcome {
@@ -246,7 +246,7 @@ impl Actor for Parker {
 /// The runtime an actor lives on in the `Kill` tests: the flavor variable
 /// of the other suites picks current-thread or multi-thread.
 fn actor_runtime() -> tokio::runtime::Runtime {
-    if std::env::var("TOKIO_ACTORS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
+    if std::env::var("BEAMLESS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
         current_thread()
     } else {
         multi_thread()
@@ -293,10 +293,7 @@ fn kill_call_under_an_undriven_runtime<A: Actor>(
     caller_rt: &tokio::runtime::Runtime,
     target: &ActorHandle<A>,
     window: Duration,
-) -> (
-    Option<Result<StopOutcome, tokio_actors::SendError>>,
-    Duration,
-) {
+) -> (Option<Result<StopOutcome, beamless::SendError>>, Duration) {
     let caller_handle = caller_rt.handle().clone();
     std::thread::scope(|scope| {
         scope

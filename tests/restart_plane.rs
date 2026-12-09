@@ -39,7 +39,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorSystem, ChildEvent, RestartType, Shutdown,
     StopChildOutcome, StopReason, SubtreeEnd, SupervisionAction, SupervisionConfig,
@@ -858,7 +858,7 @@ mod start_errors {
 
     impl Subscriber for StartErrors {
         fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-            metadata.target() == "tokio_actors::supervisor"
+            metadata.target() == "beamless::supervisor"
         }
 
         fn new_span(&self, _attrs: &span::Attributes<'_>) -> span::Id {

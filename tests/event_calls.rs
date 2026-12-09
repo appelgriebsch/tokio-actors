@@ -9,14 +9,14 @@ use std::sync::mpsc as std_mpsc;
 use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
-use tokio::sync::mpsc;
-use tokio_actors::event::{
+use beamless::event::{
     EventError, EventHandler, EventManager, EventManagerRef, Handled, HandlerExit, Removed,
 };
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, StopReason,
 };
+use tokio::sync::mpsc;
 
 mod common;
 

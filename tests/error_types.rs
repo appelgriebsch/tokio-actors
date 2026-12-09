@@ -13,7 +13,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorResult, AskError, RestartType, SendError, SpawnError, StopReason,
     SupervisionConfig, SupervisionError,

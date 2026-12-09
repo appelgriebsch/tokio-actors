@@ -55,7 +55,7 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     env:
-      TOKIO_ACTORS_TEST_FLAVOR: current_thread
+      BEAMLESS_TEST_FLAVOR: current_thread
 
     steps:
       - name: Checkout repository

@@ -2,13 +2,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use criterion::{criterion_group, criterion_main, Criterion};
-use tokio::runtime::Builder;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorSystem, Down, GroupChange, PgScope,
     RestartType, StopReason, SupervisionConfig,
 };
+use criterion::{criterion_group, criterion_main, Criterion};
+use tokio::runtime::Builder;
 
 #[derive(Default)]
 struct CountingActor {

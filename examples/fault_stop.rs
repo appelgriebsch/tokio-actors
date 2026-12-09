@@ -7,12 +7,10 @@
 
 use std::time::Duration;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorError, ActorResult, ActorSystem, ChildEvent, StopReason, SupervisionConfig};
 use tokio::sync::mpsc::{self, UnboundedSender};
 use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{
-    ActorError, ActorResult, ActorSystem, ChildEvent, StopReason, SupervisionConfig,
-};
 
 const WAIT: Duration = Duration::from_secs(20);
 const WORKER: &str = "fault-stop-worker";

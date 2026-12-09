@@ -11,12 +11,12 @@ use std::time::Duration;
 
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorSystem, ChildEvent, RestartType, StopReason,
 };
 
-const CHILD_VAR: &str = "TOKIO_ACTORS_TEST_DOUBLE_PANIC_CHILD";
+const CHILD_VAR: &str = "BEAMLESS_TEST_DOUBLE_PANIC_CHILD";
 const SIGABRT: i32 = 6;
 
 /// How long the child waits for the process to end before it reports that it

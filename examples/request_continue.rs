@@ -6,10 +6,10 @@
 use std::collections::{BTreeMap, HashMap};
 use std::time::Duration;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorHandle, ActorResult, RequestId, RequestReply};
 use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
 use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorHandle, ActorResult, RequestId, RequestReply};
 
 /// How long the example waits for any one notice before it gives up.
 const BOUND: Duration = Duration::from_secs(20);

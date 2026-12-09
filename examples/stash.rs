@@ -2,9 +2,9 @@
 
 use std::collections::VecDeque;
 
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::actor::{Actor, ActorExt};
-use tokio_actors::ActorResult;
+use beamless::actor::context::ActorContext;
+use beamless::actor::{Actor, ActorExt};
+use beamless::ActorResult;
 
 /// What a caller sends to the gate.
 pub enum Msg {

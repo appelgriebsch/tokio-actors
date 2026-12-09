@@ -5,9 +5,9 @@ use std::time::Duration;
 
 use tokio::time::timeout;
 
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::actor::{Actor, ActorExt};
-use tokio_actors::{ActorHandle, ActorResult, StopReason};
+use beamless::actor::context::ActorContext;
+use beamless::actor::{Actor, ActorExt};
+use beamless::{ActorHandle, ActorResult, StopReason};
 
 type Table = HashMap<u32, u64>;
 

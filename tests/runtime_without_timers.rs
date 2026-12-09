@@ -7,11 +7,11 @@ use std::future::{Future, IntoFuture};
 use std::pin::pin;
 use std::task::{Context, Poll, Waker};
 
-use tokio::runtime::{Builder, Runtime};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorStatus, ActorSystem, SpawnError,
 };
+use tokio::runtime::{Builder, Runtime};
 
 #[derive(Default)]
 struct Noop;
@@ -91,7 +91,7 @@ fn a_spawn_with_a_start_timeout_panics_before_the_actor_exists_on_a_runtime_with
     });
     assert_eq!(
         message,
-        "tokio-actors: SpawnBuilder::start_timeout needs the Tokio time driver on the calling \
+        "beamless: SpawnBuilder::start_timeout needs the Tokio time driver on the calling \
          runtime (Builder::enable_time or enable_all)"
     );
     assert!(sys.actor_ids().is_empty(), "nothing was registered");
@@ -183,7 +183,7 @@ fn a_timed_spawn_into_a_shutting_down_system_is_refused_on_a_runtime_without_the
 fn a_timed_spawn_with_a_zero_mailbox_is_refused_on_a_runtime_without_the_driver() {
     let answer = spawned_without_timers(async move {
         Noop.spawn()
-            .with_config(tokio_actors::ActorConfig::default().with_mailbox_capacity(0))
+            .with_config(beamless::ActorConfig::default().with_mailbox_capacity(0))
             .start_timeout(std::time::Duration::from_secs(5))
             .await
             .map(|_| ())
@@ -223,7 +223,7 @@ fn kill_by_id_answers_none_for_an_id_nothing_holds_on_any_calling_runtime() {
         tokio::spawn(async move { sys.kill_by_id(&"nobody".into()).await }).await
     });
     assert!(outcome.expect("the call does not panic").is_none());
-    let nobody = tokio_actors::types::ActorId::from("nobody");
+    let nobody = beamless::types::ActorId::from("nobody");
     let mut call = pin!(sys.kill_by_id(&nobody));
     let mut cx = Context::from_waker(Waker::noop());
     assert!(

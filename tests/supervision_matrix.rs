@@ -99,7 +99,7 @@ use std::time::Duration;
 
 use tokio::time::{timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorStatus, ActorSystem, ChildEvent,
     RestartType, Shutdown, StopReason, SupervisionAction, SupervisionConfig,
@@ -292,10 +292,8 @@ impl std::task::Wake for CallWake {
 /// Records the stop requests and kill steps the system `sys` reports,
 /// through a telemetry handler of that system; each record announces
 /// itself.
-fn stop_log(
-    sys: &ActorSystem,
-) -> Arc<Mutex<Vec<tokio_actors::telemetry::TelemetryEvent<'static>>>> {
-    use tokio_actors::telemetry::{EventKind, KindSet};
+fn stop_log(sys: &ActorSystem) -> Arc<Mutex<Vec<beamless::telemetry::TelemetryEvent<'static>>>> {
+    use beamless::telemetry::{EventKind, KindSet};
     let log = Arc::new(Mutex::new(Vec::new()));
     let kept = log.clone();
     sys.attach_telemetry(
@@ -313,7 +311,7 @@ fn stop_log(
 /// Counts the Unresponsive verdicts the supervisors of `sys` report, through
 /// a telemetry handler of that system; each count announces itself.
 fn count_verdicts(sys: &ActorSystem) -> Arc<Count> {
-    use tokio_actors::telemetry::{EventKind, KindSet, TelemetryEvent};
+    use beamless::telemetry::{EventKind, KindSet, TelemetryEvent};
     let verdicts = Arc::new(Count::default());
     let counted = verdicts.clone();
     sys.attach_telemetry(
@@ -891,7 +889,7 @@ enum Reply {
     Id(String),
 }
 
-fn text<T>(result: Result<T, tokio_actors::SupervisionError>) -> Result<(), String> {
+fn text<T>(result: Result<T, beamless::SupervisionError>) -> Result<(), String> {
     result.map(|_| ()).map_err(|err| err.to_string())
 }
 
@@ -3427,7 +3425,7 @@ async fn failing_initialization(
     sys: &Arc<ActorSystem>,
     mode: InitMode,
 ) -> (
-    tokio_actors::SpawnError,
+    beamless::SpawnError,
     (String, String),
     (Arc<Probe>, Arc<Probe>),
     Arc<InitCounts>,
@@ -4256,7 +4254,7 @@ async fn kill_ends_a_teardown_in_progress(rig: &Rig, probe: &Probe, pre_stops_be
 
 async fn kill_is_accepted_while_children_are_being_stopped_body() {
     let (_sys, rig, _sup_name, probe) = supervisor_mid_teardown().await;
-    assert_ne!(rig.sup.status(), tokio_actors::ActorStatus::Stopped);
+    assert_ne!(rig.sup.status(), beamless::ActorStatus::Stopped);
     let pre_stops_before = probe.pre_stops.load(Ordering::SeqCst);
     rig.sup
         .stop(StopReason::Kill)
@@ -4276,7 +4274,7 @@ async fn stop_within_kill_is_accepted_while_children_are_being_stopped_body() {
     )
     .await
     .expect("a Kill is accepted while the children are being stopped");
-    assert_eq!(outcome, tokio_actors::StopOutcome::Killed);
+    assert_eq!(outcome, beamless::StopOutcome::Killed);
     kill_ends_a_teardown_in_progress(&rig, &probe, pre_stops_before).await;
 }
 
@@ -4335,7 +4333,7 @@ async fn kill_by_name_aborts_a_turn_parked_at_an_await_body() {
         .expect("the kill is accepted");
     assert_ne!(
         far.status(),
-        tokio_actors::ActorStatus::Stopped,
+        beamless::ActorStatus::Stopped,
         "kill returns before the abort"
     );
 
@@ -4353,12 +4351,12 @@ async fn kill_by_name_aborts_a_turn_parked_at_an_await_body() {
 async fn shutdown_kill_step_backstop_survives_a_dropped_shutdown_body() {
     let sys = ActorSystem::create_with(
         uname("shutdown-dropped"),
-        tokio_actors::SystemConfig {
-            shutdown_policy: tokio_actors::ShutdownPolicy {
+        beamless::SystemConfig {
+            shutdown_policy: beamless::ShutdownPolicy {
                 timeout: Duration::from_secs(30),
                 per_actor_timeout: Duration::from_millis(50),
             },
-            ..tokio_actors::SystemConfig::default()
+            ..beamless::SystemConfig::default()
         },
     )
     .unwrap();
@@ -4370,8 +4368,8 @@ async fn shutdown_kill_step_backstop_survives_a_dropped_shutdown_body() {
         log.lock().unwrap().iter().any(|event| {
             matches!(
                 event,
-                tokio_actors::telemetry::TelemetryEvent::KillStep {
-                    step: tokio_actors::telemetry::KillStepKind::Raised,
+                beamless::telemetry::TelemetryEvent::KillStep {
+                    step: beamless::telemetry::KillStepKind::Raised,
                     ..
                 }
             )
@@ -4460,7 +4458,7 @@ async fn parent_request_then_graceful(shutdown: Shutdown) -> Arc<Mutex<Vec<StopR
         log.lock().unwrap().iter().any(|event| {
             matches!(
                 event,
-                tokio_actors::telemetry::TelemetryEvent::StopRequested {
+                beamless::telemetry::TelemetryEvent::StopRequested {
                     actor,
                     reason: StopReason::ParentRequest,
                     ..
@@ -4874,7 +4872,7 @@ async fn ordered_init_waits_on_a_sibling(
         assert!(
             ends.iter().any(|event| matches!(
                 &event.reason,
-                StopReason::Failure(ActorError::Spawn(tokio_actors::SpawnError::StartTimeout))
+                StopReason::Failure(ActorError::Spawn(beamless::SpawnError::StartTimeout))
             ) && event.action == SupervisionAction::RestartInitiated),
             "the attempt reports the failed start: {ends:?}"
         );
@@ -6830,9 +6828,9 @@ async fn a_kill_already_stored_on_a_supervisor_child_keeps_its_abort_when_the_pa
         log.lock().unwrap().iter().any(|event| {
             matches!(
                 event,
-                tokio_actors::telemetry::TelemetryEvent::KillStep {
+                beamless::telemetry::TelemetryEvent::KillStep {
                     actor,
-                    step: tokio_actors::telemetry::KillStepKind::Raised,
+                    step: beamless::telemetry::KillStepKind::Raised,
                     ..
                 } if actor.id() == mid.id()
             )

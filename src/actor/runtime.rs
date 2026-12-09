@@ -291,7 +291,7 @@ impl MailboxConfig {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::MailboxConfig;
+    /// use beamless::MailboxConfig;
     ///
     /// let config = MailboxConfig::default()
     ///     .with_priority_lane(8)
@@ -345,7 +345,7 @@ impl ActorConfig {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::ActorConfig;
+    /// use beamless::ActorConfig;
     ///
     /// let config = ActorConfig::default()
     ///     .with_priority_lane(8)

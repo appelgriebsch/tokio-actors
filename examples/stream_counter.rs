@@ -1,4 +1,4 @@
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, StopReason, StreamEvent,
 };

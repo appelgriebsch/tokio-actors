@@ -21,7 +21,7 @@ use std::time::Duration;
 
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorSystem, ChildEvent, RestartType, SpawnError,
     StopReason,

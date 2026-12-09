@@ -36,7 +36,7 @@ use crate::types::{ActorId, Down, MonitorId, RequestId, RequestReply, StopReason
 /// # Examples
 /// A counter whose state changes with each message:
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::ActorExt, Behavior, BehaviorActor, BehaviorContext, Next, StopReason,
 /// };
 ///
@@ -77,7 +77,7 @@ use crate::types::{ActorId, Down, MonitorId, RequestId, RequestReply, StopReason
 /// The handler cannot await. This does not compile, because `handle` is not
 /// an `async fn`:
 /// ```rust,compile_fail,E0728
-/// use tokio_actors::{Behavior, BehaviorContext, Next};
+/// use beamless::{Behavior, BehaviorContext, Next};
 ///
 /// struct Waiting;
 ///
@@ -93,7 +93,7 @@ use crate::types::{ActorId, Down, MonitorId, RequestId, RequestReply, StopReason
 /// ```
 /// The same behavior without the await compiles:
 /// ```rust
-/// use tokio_actors::{Behavior, BehaviorContext, Next};
+/// use beamless::{Behavior, BehaviorContext, Next};
 ///
 /// struct Waiting;
 ///
@@ -133,7 +133,7 @@ pub trait Behavior: Sized + Send + 'static {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{Behavior, BehaviorContext, Next, StopReason};
+/// use beamless::{Behavior, BehaviorContext, Next, StopReason};
 ///
 /// struct Door;
 ///
@@ -172,7 +172,7 @@ pub enum Next<B> {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::ActorExt, ActorId, Behavior, BehaviorActor, BehaviorContext, Next,
 /// };
 ///
@@ -229,7 +229,7 @@ impl<B: Behavior> BehaviorContext<'_, B> {
     /// # Examples
     /// ```rust
     /// use tokio::sync::mpsc;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorHandle, ActorResult, Behavior, BehaviorActor, BehaviorContext, Next, RequestReply,
     /// };
@@ -389,7 +389,7 @@ impl<B: Behavior> BehaviorContext<'_, B> {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{actor::ActorExt, Behavior, BehaviorActor, BehaviorContext, Next};
+/// use beamless::{actor::ActorExt, Behavior, BehaviorActor, BehaviorContext, Next};
 ///
 /// struct Echo;
 ///

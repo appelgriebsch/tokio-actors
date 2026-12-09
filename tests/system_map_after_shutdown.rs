@@ -8,11 +8,11 @@ use std::collections::HashSet;
 use std::sync::{Arc, Weak};
 use std::time::Duration;
 
-use tokio::time::{sleep, timeout};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorSystem, SpawnError, StopReason,
 };
+use tokio::time::{sleep, timeout};
 
 struct Idle;
 

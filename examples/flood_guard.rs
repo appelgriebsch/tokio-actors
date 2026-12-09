@@ -4,11 +4,11 @@ use std::collections::HashSet;
 use std::sync::Arc;
 use std::time::Duration;
 
+use beamless::actor::context::ActorContext;
+use beamless::actor::{Actor, ActorExt};
+use beamless::{ActorId, ActorResult, ActorSystem, StopReason};
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::timeout;
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::actor::{Actor, ActorExt};
-use tokio_actors::{ActorId, ActorResult, ActorSystem, StopReason};
 
 /// How long the example waits for any one notice before it gives up.
 const BOUND: Duration = Duration::from_secs(20);

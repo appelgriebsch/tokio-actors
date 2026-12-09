@@ -6,14 +6,14 @@
 
 use std::time::Duration;
 
-use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
-use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::telemetry::{Delivery, EventKind, Filter, KindSet, Scope, TelemetryEvent};
-use tokio_actors::{
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::telemetry::{Delivery, EventKind, Filter, KindSet, Scope, TelemetryEvent};
+use beamless::{
     ActorConfig, ActorError, ActorHandle, ActorId, ActorResult, ActorSystem, RestartType,
     StopReason, SupervisionConfig,
 };
+use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
+use tokio::time::timeout;
 
 /// How long the example waits for any one report before it gives up.
 const BOUND: Duration = Duration::from_secs(20);

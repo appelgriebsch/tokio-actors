@@ -9,15 +9,15 @@
 
 use std::time::Duration;
 
-use tokio::sync::mpsc::{unbounded_channel, UnboundedReceiver};
-use tokio_actors::event::{EventHandler, EventManager, EventManagerRef, Handled};
-use tokio_actors::statem::{StateMachine, StatemActor, StatemContext, StatemEvent, Transition};
-use tokio_actors::sys::{DebugEvent, DebugOptions};
-use tokio_actors::telemetry::{EventKind, HookKind, KindSet, TelemetryEvent};
-use tokio_actors::{
+use beamless::event::{EventHandler, EventManager, EventManagerRef, Handled};
+use beamless::statem::{StateMachine, StatemActor, StatemContext, StatemEvent, Transition};
+use beamless::sys::{DebugEvent, DebugOptions};
+use beamless::telemetry::{EventKind, HookKind, KindSet, TelemetryEvent};
+use beamless::{
     actor::context::ActorContext, Actor, ActorError, ActorExt, ActorId, ActorResult, ActorSystem,
     Behavior, BehaviorActor, BehaviorContext, Next,
 };
+use tokio::sync::mpsc::{unbounded_channel, UnboundedReceiver};
 
 mod common;
 
@@ -299,7 +299,7 @@ fn the_sys_log_names_the_kind_of_each_message() {
             .await
             .unwrap();
         plain.send(7).await.unwrap();
-        let kinds = |log: Vec<tokio_actors::sys::DebugEntry>| -> Vec<Option<&'static str>> {
+        let kinds = |log: Vec<beamless::sys::DebugEntry>| -> Vec<Option<&'static str>> {
             log.into_iter()
                 .filter_map(|entry| match entry.event {
                     DebugEvent::MessageIn { kind, .. } => Some(kind),
@@ -449,7 +449,7 @@ fn the_end_names_the_message_whose_turn_failed() {
                         .await
                         .unwrap();
                     stopper.send(Task::Ask).await.unwrap();
-                    let _ = stopper.stop(tokio_actors::StopReason::Graceful).await;
+                    let _ = stopper.stop(beamless::StopReason::Graceful).await;
                 }
                 "a Kill outranks a failed turn" => {
                     // The grace is long, so the actor ends by reading the
@@ -509,7 +509,7 @@ fn the_end_names_the_message_whose_turn_failed() {
                 assert_eq!(failed_turn, turn, "row {row}: the failed turn");
             }
             assert_eq!(
-                matches!(reason, tokio_actors::StopReason::Kill),
+                matches!(reason, beamless::StopReason::Kill),
                 !failed,
                 "row {row}: ended with {reason:?}"
             );
@@ -517,7 +517,7 @@ fn the_end_names_the_message_whose_turn_failed() {
             {
                 capture::until("the actor's end line", || capture::ended(&name)).await;
                 let reports = capture::events(|seen| {
-                    seen.target == "tokio_actors::crash"
+                    seen.target == "beamless::crash"
                         && seen.field("actor_id") == Some(name.as_str())
                 });
                 assert_eq!(
@@ -567,9 +567,9 @@ impl Actor for Doomed {
 enum Note {
     /// Monitors the peer, waits for its end, so a notice is owed, and stops
     /// its own actor gracefully, so the notice is delivered at the stop.
-    Watch(tokio_actors::ActorHandle<Plain>),
+    Watch(beamless::ActorHandle<Plain>),
     /// As `Watch`, then fails, so the notice is delivered at the stop.
-    WatchAndFail(tokio_actors::ActorHandle<Plain>),
+    WatchAndFail(beamless::ActorHandle<Plain>),
     /// Stops its own actor with a failure.
     Quit,
     /// The peer's end; its handler fails.
@@ -579,9 +579,9 @@ enum Note {
 struct Watcher;
 
 impl Watcher {
-    async fn watch(ctx: &mut ActorContext<Self>, peer: &tokio_actors::ActorHandle<Plain>) {
+    async fn watch(ctx: &mut ActorContext<Self>, peer: &beamless::ActorHandle<Plain>) {
         ctx.monitor(peer, |_| Note::Gone).expect("the watcher runs");
-        let _ = peer.stop(tokio_actors::StopReason::Graceful).await;
+        let _ = peer.stop(beamless::StopReason::Graceful).await;
         peer.wait_stopped().await;
     }
 }
@@ -601,7 +601,7 @@ impl Actor for Watcher {
         match note {
             Note::Watch(peer) => {
                 Self::watch(ctx, &peer).await;
-                let _ = ctx.stop(tokio_actors::StopReason::Graceful);
+                let _ = ctx.stop(beamless::StopReason::Graceful);
                 Ok(())
             }
             Note::WatchAndFail(peer) => {
@@ -610,7 +610,7 @@ impl Actor for Watcher {
             }
             Note::Quit => {
                 let failure = ActorError::user("the handler stopped its actor");
-                let _ = ctx.stop(tokio_actors::StopReason::Failure(failure));
+                let _ = ctx.stop(beamless::StopReason::Failure(failure));
                 Ok(())
             }
             Note::Gone => Err(ActorError::user("the notice's handler failed")),
@@ -631,7 +631,7 @@ impl Actor for Stopper {
         Ok(())
     }
 
-    async fn pre_stop(&mut self, _: &tokio_actors::StopReason, _: &mut ActorContext<Self>) -> bool {
+    async fn pre_stop(&mut self, _: &beamless::StopReason, _: &mut ActorContext<Self>) -> bool {
         panic!("pre_stop panicked")
     }
 }
@@ -695,7 +695,7 @@ impl Actor for Slow {
         Ok(())
     }
 
-    async fn pre_stop(&mut self, _: &tokio_actors::StopReason, _: &mut ActorContext<Self>) -> bool {
+    async fn pre_stop(&mut self, _: &beamless::StopReason, _: &mut ActorContext<Self>) -> bool {
         if self.park_stop {
             self.park().await;
         }
@@ -775,7 +775,7 @@ type Seen = std::sync::Arc<std::sync::Mutex<Vec<(String, bool)>>>;
 /// A supervisor of two workers, `vault` spawned sensitive and `open` not,
 /// that keeps their handles and what each child event said.
 struct Boss {
-    kids: std::sync::Arc<std::sync::Mutex<Vec<tokio_actors::ActorHandle<Slow>>>>,
+    kids: std::sync::Arc<std::sync::Mutex<Vec<beamless::ActorHandle<Slow>>>>,
     seen: Seen,
 }
 
@@ -792,7 +792,7 @@ impl Actor for Boss {
                     park_stop: false,
                 })
                 .named(name)
-                .restart_type(tokio_actors::RestartType::Permanent);
+                .restart_type(beamless::RestartType::Permanent);
             if sensitive {
                 child = child.sensitive();
             }
@@ -808,7 +808,7 @@ impl Actor for Boss {
 
     async fn on_child_stopped(
         &mut self,
-        event: &tokio_actors::ChildEvent,
+        event: &beamless::ChildEvent,
         _: &mut ActorContext<Self>,
     ) -> ActorResult<()> {
         self.seen
@@ -841,7 +841,7 @@ impl Actor for Swapper {
     async fn on_started(&mut self, ctx: &mut ActorContext<Self>) -> ActorResult<()> {
         ctx.spawn_child(swap_child)
             .named("swap")
-            .restart_type(tokio_actors::RestartType::Permanent)
+            .restart_type(beamless::RestartType::Permanent)
             .sensitive()
             .await?;
         Ok(())
@@ -856,7 +856,7 @@ impl Actor for Swapper {
 
     async fn on_child_stopped(
         &mut self,
-        event: &tokio_actors::ChildEvent,
+        event: &beamless::ChildEvent,
         _: &mut ActorContext<Self>,
     ) -> ActorResult<()> {
         self.seen
@@ -895,10 +895,10 @@ async fn until(what: &str, mut cond: impl FnMut() -> bool) {
 /// took its name before the end was reported.
 #[test]
 fn a_row_reads_the_turn_in_flight() {
+    use beamless::telemetry::ActorRecord;
+    use beamless::{ActorConfig, StopReason, SupervisionAction, SupervisionConfig};
     use std::sync::atomic::Ordering::SeqCst;
     use std::sync::Arc;
-    use tokio_actors::telemetry::ActorRecord;
-    use tokio_actors::{ActorConfig, StopReason, SupervisionAction, SupervisionConfig};
 
     common::run(2, async {
         let system = ActorSystem::create(format!("message-kind-rows-{}", uuid::Uuid::new_v4()))
@@ -1116,7 +1116,7 @@ fn a_row_reads_the_turn_in_flight() {
         assert!(before.actor.sensitive(), "the sensitive child's row");
         assert!(!row_of("open").unwrap().actor.sensitive());
         assert!(!row_of("boss").unwrap().actor.sensitive());
-        let children = tokio_actors::SupervisorRef::of(&boss)
+        let children = beamless::SupervisorRef::of(&boss)
             .which_children()
             .await
             .unwrap();

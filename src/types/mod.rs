@@ -1,4 +1,4 @@
-//! Shared type definitions used across the Tokio Actors runtime.
+//! Shared type definitions used across the Beamless runtime.
 
 use std::fmt::{Display, Formatter};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -266,7 +266,7 @@ impl StopReason {
     /// # Examples
     ///
     /// ```
-    /// use tokio_actors::StopReason;
+    /// use beamless::StopReason;
     ///
     /// assert!(StopReason::Graceful.is_normal());
     /// assert!(StopReason::Shutdown("done".into()).is_normal());
@@ -395,7 +395,7 @@ static NEXT_MONITOR: AtomicU64 = AtomicU64::new(1);
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult};
+/// use beamless::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult};
 ///
 /// struct Idle;
 ///
@@ -457,7 +457,7 @@ impl Display for Incarnation {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorHandle, ActorResult, Down,
 /// };
@@ -520,7 +520,7 @@ impl MonitorId {
 /// # Examples
 /// ```rust
 /// use std::collections::HashSet;
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorHandle, ActorResult, RequestId, RequestReply,
 /// };
@@ -596,7 +596,7 @@ impl RequestId {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{AskError, RequestReply};
+/// use beamless::{AskError, RequestReply};
 ///
 /// fn describe(reply: &RequestReply<u32>) -> String {
 ///     match &reply.result {
@@ -623,7 +623,7 @@ pub struct RequestReply<R> {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{Down, DownReason, StopReason};
+/// use beamless::{Down, DownReason, StopReason};
 ///
 /// fn describe(down: &Down) -> String {
 ///     let how = match &down.reason {
@@ -653,7 +653,7 @@ pub struct Down {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{DownReason, StopReason};
+/// use beamless::{DownReason, StopReason};
 ///
 /// let reason = DownReason::Stopped(StopReason::Graceful);
 /// assert_ne!(reason, DownReason::NoProc);
@@ -691,7 +691,7 @@ pub enum DownReason {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{DownReason, LinkExit, StopReason};
+/// use beamless::{DownReason, LinkExit, StopReason};
 ///
 /// fn describe(exit: &LinkExit) -> String {
 ///     let how = match &exit.reason {
@@ -720,7 +720,7 @@ pub struct LinkExit {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, PeerRef,
 /// };
@@ -765,7 +765,7 @@ pub struct PeerRef {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::GroupChange;
+/// use beamless::GroupChange;
 ///
 /// fn describe(change: &GroupChange) -> String {
 ///     match change {
@@ -1071,7 +1071,7 @@ pub struct ChildInfo {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, ChildCounts, SupervisorRef,
 /// };

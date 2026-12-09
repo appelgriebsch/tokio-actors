@@ -3,9 +3,9 @@
 //! builds the message of each tick. A tick already queued when the old timer
 //! is cancelled still arrives.
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorResult, RecurringId, StopReason};
 use tokio::time::Duration;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorResult, RecurringId, StopReason};
 
 enum Msg {
     Tick,

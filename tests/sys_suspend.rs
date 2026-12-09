@@ -16,12 +16,12 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::time::{sleep, timeout, Instant};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorHandle, ActorResult, ActorSystem, ChildEvent, RestartType, Shutdown,
     StopReason, SupervisionAction, SupervisionConfig,
 };
+use tokio::time::{sleep, timeout, Instant};
 
 /// The longest a wait for a condition may take. It only limits how long a
 /// real hang takes to report; a slow host must not read as one.
@@ -290,7 +290,7 @@ async fn pause() {
 }
 
 #[cfg(feature = "telemetry")]
-fn record_of(sys: &ActorSystem, name: &str) -> tokio_actors::telemetry::ActorRecord {
+fn record_of(sys: &ActorSystem, name: &str) -> beamless::telemetry::ActorRecord {
     sys.snapshot()
         .into_iter()
         .find(|record| record.name.as_deref() == Some(name))

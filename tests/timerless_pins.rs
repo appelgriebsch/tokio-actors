@@ -6,19 +6,17 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::runtime::{Builder, Runtime};
-use tokio::sync::mpsc;
-use tokio_actors::application::{
-    AppError, AppRoot, AppState, Application, Applications, StartError,
-};
-use tokio_actors::event::{EventError, EventHandler, EventManager, EventManagerRef, Handled};
-use tokio_actors::statem::{
+use beamless::application::{AppError, AppRoot, AppState, Application, Applications, StartError};
+use beamless::event::{EventError, EventHandler, EventManager, EventManagerRef, Handled};
+use beamless::statem::{
     EnterContext, StateMachine, StatemActor, StatemContext, StatemEvent, Transition,
 };
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorResult, ActorSystem, RestartType, StopReason,
 };
+use tokio::runtime::{Builder, Runtime};
+use tokio::sync::mpsc;
 
 /// A machine whose events ask for a time-out, in the event function or in the
 /// enter call, and say what they did on either side of the setter.

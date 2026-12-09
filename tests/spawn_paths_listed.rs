@@ -10,11 +10,11 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorId, ActorResult, ActorSystem, StopReason,
 };
+use tokio::time::timeout;
 
 const BOUND: Duration = Duration::from_secs(30);
 

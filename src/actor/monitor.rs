@@ -676,19 +676,19 @@ pub(crate) fn fail_by_map<A: Actor>(
     #[cfg(feature = "tracing")]
     match site {
         MapSite::Monitor => caught_log!(warn,
-            target: "tokio_actors::actor::monitor",
+            target: "beamless::actor::monitor",
             actor_id = %handle.id(),
             panic = %handle.log_fields().panic_text(panic),
             "a monitor's map function panicked; the actor fails with that panic"
         ),
         MapSite::Trap => caught_log!(warn,
-            target: "tokio_actors::actor::link",
+            target: "beamless::actor::link",
             actor_id = %handle.id(),
             panic = %handle.log_fields().panic_text(panic),
             "a trap map panicked; the actor fails with that panic"
         ),
         MapSite::Group => caught_log!(warn,
-            target: "tokio_actors::actor::pg_monitor",
+            target: "beamless::actor::pg_monitor",
             actor_id = %handle.id(),
             panic = %handle.log_fields().panic_text(panic),
             "a group monitor's map function panicked; the actor fails with that panic"
@@ -869,7 +869,7 @@ pub(crate) enum ExitVia {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, Down,
 /// };
@@ -900,7 +900,7 @@ pub(crate) enum ExitVia {
 /// let watcher = Watcher.spawn().await?;
 /// # drop(watcher);
 /// // By handle, by id and by name.
-/// fn accepts<T: tokio_actors::IntoMonitorTarget>(_: T) {}
+/// fn accepts<T: beamless::IntoMonitorTarget>(_: T) {}
 /// accepts(&target);
 /// accepts(target.id());
 /// accepts("target-of-the-watch");

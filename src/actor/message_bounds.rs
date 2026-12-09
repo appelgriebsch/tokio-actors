@@ -9,7 +9,7 @@
 //! ```compile_fail
 //! // error[E0277]: `Rc<()>` cannot be sent between threads safely
 //! # use std::future::Future;
-//! # use tokio_actors::{actor::{Actor, context::ActorContext}, ActorResult};
+//! # use beamless::{actor::{Actor, context::ActorContext}, ActorResult};
 //! #
 //! struct RcMessage;
 //!
@@ -31,7 +31,7 @@
 //!
 //! ```rust
 //! # use std::future::Future;
-//! # use tokio_actors::{actor::{Actor, context::ActorContext}, ActorResult};
+//! # use beamless::{actor::{Actor, context::ActorContext}, ActorResult};
 //! #
 //! struct ArcMessage;
 //!
@@ -53,7 +53,7 @@
 //! actor may require `Send` of its message type without saying so.
 //!
 //! ```rust
-//! # use tokio_actors::actor::Actor;
+//! # use beamless::actor::Actor;
 //! #
 //! fn the_message_type_is_send<A: Actor>() {
 //!     fn is_send<T: Send>() {}

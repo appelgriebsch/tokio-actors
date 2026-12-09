@@ -4,11 +4,11 @@
 
 use std::time::Duration;
 
-use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{
     ActorResult, AutoShutdown, RestartType, StopReason, SupervisionConfig, SupervisorRef,
 };
+use tokio::time::timeout;
 
 struct Worker;
 

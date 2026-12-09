@@ -363,7 +363,7 @@ impl ActorSystem {
     /// one in its value releases it when it ends, a crash included.
     ///
     /// ```rust
-    /// use tokio_actors::ActorSystem;
+    /// use beamless::ActorSystem;
     ///
     /// let system = ActorSystem::default();
     /// let was_on = system.turn_tracking();
@@ -778,8 +778,8 @@ impl ActorSystem {
     /// ```
     /// use std::sync::atomic::{AtomicU64, Ordering};
     /// use std::sync::Arc;
-    /// use tokio_actors::telemetry::{KindSet, TelemetryEvent};
-    /// use tokio_actors::ActorSystem;
+    /// use beamless::telemetry::{KindSet, TelemetryEvent};
+    /// use beamless::ActorSystem;
     ///
     /// let system = ActorSystem::create("exporter-example").unwrap();
     /// let (tx, mut rx) = tokio::sync::mpsc::channel::<TelemetryEvent<'static>>(1024);

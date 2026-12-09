@@ -50,7 +50,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     /// ```rust,no_run
     /// use tokio::time::Duration;
-    /// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, MissPolicy};
+    /// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, MissPolicy};
     ///
     /// #[derive(Default)]
     /// struct MyActor;
@@ -84,7 +84,7 @@ impl<A: Actor> ActorContext<A> {
     /// ```rust
     /// use std::time::Duration;
     /// use tokio::time::Instant;
-    /// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+    /// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
     ///
     /// #[derive(Clone)]
     /// enum Msg { Fire, Remaining }
@@ -154,7 +154,7 @@ impl<A: Actor> ActorContext<A> {
     /// # Examples
     /// ```rust,no_run
     /// use tokio::time::Duration;
-    /// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
+    /// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult};
     ///
     /// struct Payload(Vec<u8>); // not Clone
     /// enum Msg { Tick(Payload) }

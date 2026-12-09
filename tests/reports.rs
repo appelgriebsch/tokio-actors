@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorSystem, PgScope, RestartType, StopReason,
     SupervisionConfig,
@@ -122,9 +122,7 @@ fn discarded(id: &str) -> Vec<capture::Seen> {
 
 /// The crash reports written for the actor `id`.
 fn crash_reports(id: &str) -> Vec<capture::Seen> {
-    capture::events(|seen| {
-        seen.target == "tokio_actors::crash" && seen.field("actor_id") == Some(id)
-    })
+    capture::events(|seen| seen.target == "beamless::crash" && seen.field("actor_id") == Some(id))
 }
 
 /// How a row ends its actor.
@@ -279,7 +277,7 @@ impl Actor for Boss {
 
     async fn on_child_stopped(
         &mut self,
-        _event: &tokio_actors::ChildEvent,
+        _event: &beamless::ChildEvent,
         _ctx: &mut ActorContext<Self>,
     ) -> ActorResult<()> {
         self.seen_deaths.fetch_add(1, Ordering::SeqCst);
@@ -289,7 +287,7 @@ impl Actor for Boss {
 
 fn supervisor_reports(report: &str, child: &str) -> Vec<capture::Seen> {
     capture::events(|seen| {
-        seen.target == "tokio_actors::supervisor"
+        seen.target == "beamless::supervisor"
             && seen.field("report") == Some(report)
             && seen.field("child") == Some(child)
     })

@@ -4,15 +4,15 @@
 
 use std::time::Duration;
 
-use tokio::sync::mpsc;
-use tokio_actors::actor::{context::ActorContext, ActorExt};
-use tokio_actors::statem::{
+use beamless::actor::{context::ActorContext, ActorExt};
+use beamless::statem::{
     EnterContext, StateMachine, StatemActor, StatemContext, StatemEvent, StatemMessage, Transition,
 };
-use tokio_actors::{
+use beamless::{
     ActorConfig, ActorError, ActorHandle, ActorResult, AskError, SpawnError, StopReason,
     StreamEvent, TrySendError,
 };
+use tokio::sync::mpsc;
 
 mod common;
 

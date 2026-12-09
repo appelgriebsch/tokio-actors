@@ -3,8 +3,8 @@
 //! the spec is deleted: the supervisor ends the child with `terminate_child`,
 //! removes its spec with `delete_child`, and then spawns the replacement.
 
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorConfig, ActorHandle, ActorResult, StopReason, SupervisionConfig};
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorConfig, ActorHandle, ActorResult, StopReason, SupervisionConfig};
 
 /// A worker that answers with the version it was built with.
 struct Worker {

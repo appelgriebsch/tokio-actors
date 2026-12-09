@@ -2,11 +2,11 @@
 
 use std::time::Duration;
 
-use tokio::sync::oneshot;
-use tokio_actors::statem::{
+use beamless::statem::{
     EnterContext, StateMachine, StatemActor, StatemContext, StatemEvent, Transition,
 };
-use tokio_actors::ActorExt;
+use beamless::ActorExt;
+use tokio::sync::oneshot;
 
 #[derive(Clone, PartialEq)]
 enum Door {

@@ -379,7 +379,7 @@ fn drop_slots(slots: Vec<Slot>, owner: &ActorId) {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, ActorSystem, PgError,
 /// };

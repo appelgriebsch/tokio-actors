@@ -7,9 +7,9 @@
 
 use std::sync::Arc;
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorResult, ActorSystem, StopReason};
 use tokio::sync::Notify;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorResult, ActorSystem, StopReason};
 
 enum Step {
     Add(String),

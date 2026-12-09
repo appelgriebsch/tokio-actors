@@ -89,10 +89,9 @@ fn panic_text(joined: Result<impl Sized, tokio::task::JoinError>) -> String {
     }
 }
 
-const NO_DRIVER: &str = "tokio-actors: SubtreeObserver::wait_ended needs the Tokio time driver on \
+const NO_DRIVER: &str = "beamless: SubtreeObserver::wait_ended needs the Tokio time driver on \
                          the calling runtime (Builder::enable_time or enable_all)";
-const NO_RUNTIME: &str =
-    "tokio-actors: SubtreeObserver::wait_ended needs a Tokio runtime with the \
+const NO_RUNTIME: &str = "beamless: SubtreeObserver::wait_ended needs a Tokio runtime with the \
                           time driver on the calling thread (Builder::enable_time or enable_all)";
 
 /// Polls `call` once with no runtime current.

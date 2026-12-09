@@ -10,11 +10,11 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::telemetry::{
+use beamless::telemetry::{
     Delivery, EventKind, HelperKind, KindSet, LongQueue, MonitorConfig, MonitorError,
     TelemetryEvent,
 };
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, ActorSystem, StopReason,
 };

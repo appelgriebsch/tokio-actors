@@ -17,8 +17,8 @@ use tokio::sync::oneshot;
 use tokio::time::timeout;
 
 #[cfg(feature = "telemetry")]
-use tokio_actors::SystemConfig;
-use tokio_actors::{
+use beamless::SystemConfig;
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     sys::SysError,
     ActorError, ActorResult, ActorStatus, ActorSystem, StopReason,
@@ -108,7 +108,7 @@ impl<const S: bool> Actor for Store<S> {
 
 /// Parks the actor's handler and returns the sender that releases it, once
 /// the handler is inside.
-async fn park<const S: bool>(handle: &tokio_actors::ActorHandle<Store<S>>) -> oneshot::Sender<()> {
+async fn park<const S: bool>(handle: &beamless::ActorHandle<Store<S>>) -> oneshot::Sender<()> {
     let (entered_tx, entered_rx) = oneshot::channel();
     let (release_tx, release_rx) = oneshot::channel();
     handle
@@ -525,7 +525,7 @@ async fn the_status_reply_shows_format_status() {
         .await
         .unwrap();
 
-    let state = |info: tokio_actors::ActorStatusInfo| info.state;
+    let state = |info: beamless::ActorStatusInfo| info.state;
     assert_eq!(
         state(shown.get_status().await.unwrap()),
         Some("value=3".to_string())

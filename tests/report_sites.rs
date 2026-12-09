@@ -7,7 +7,7 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorResult, ActorSystem,
 };
@@ -34,7 +34,7 @@ impl Actor for Fragile {
 
 #[test]
 fn a_muted_crash_target_costs_no_format_status() {
-    capture::install_muting(&["tokio_actors::crash"]);
+    capture::install_muting(&["beamless::crash"]);
     common::run(2, async {
         let sys = ActorSystem::create("report-sites-muted").unwrap();
         let calls = Arc::new(AtomicUsize::new(0));
@@ -55,7 +55,7 @@ fn a_muted_crash_target_costs_no_format_status() {
             "format_status ran with no subscriber"
         );
         assert!(
-            capture::events(|seen| seen.target == "tokio_actors::crash").is_empty(),
+            capture::events(|seen| seen.target == "beamless::crash").is_empty(),
             "a report was written for a muted target"
         );
     });

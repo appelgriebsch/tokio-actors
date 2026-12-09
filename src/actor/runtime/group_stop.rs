@@ -296,7 +296,7 @@ pub(super) fn absorb_records(
                         removed.extend(sup.remove_spec(id));
                     }
                     #[cfg(feature = "tracing")]
-                    caught_log!(debug, target: "tokio_actors::actor::runtime",
+                    caught_log!(debug, target: "beamless::actor::runtime",
                         child = %id,
                         incarnation = n,
                         waited_in = report_place_words(place),
@@ -337,7 +337,7 @@ pub(super) fn absorb_records(
                     removed.extend(sup.remove_spec(id));
                 }
                 #[cfg(feature = "tracing")]
-                caught_log!(debug, target: "tokio_actors::actor::runtime",
+                caught_log!(debug, target: "beamless::actor::runtime",
                     child = %id,
                     incarnation = n,
                     waited_in = report_place_words(place),
@@ -581,7 +581,7 @@ pub(super) fn walk_child(child: &ChildState) -> rules::WalkChild {
     }
 }
 
-/// Logs, at error level on the `tokio_actors::supervisor` target, the end of a
+/// Logs, at error level on the `beamless::supervisor` target, the end of a
 /// child its supervisor's teardown stopped, when the end is not an orderly
 /// one. Changes no state and runs no callback.
 #[allow(unused_variables)]
@@ -597,7 +597,7 @@ pub(super) fn report_unexpected_end(
     if !rules::teardown_end_is_orderly(reason, restart_type, shutdown) {
         #[cfg(feature = "tracing")]
         caught_log!(error,
-            target: "tokio_actors::supervisor",
+            target: "beamless::supervisor",
             report = "shutdown_error",
             supervisor = %supervisor,
             child = %child,

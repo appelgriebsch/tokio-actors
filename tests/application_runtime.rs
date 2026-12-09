@@ -8,14 +8,14 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{mpsc as std_mpsc, Arc, Mutex as StdMutex};
 use std::time::Duration;
 
-use tokio::sync::{mpsc, oneshot, Mutex};
-use tokio_actors::application::{
+use beamless::application::{
     AppError, AppRoot, AppState, AppSystem, Application, Applications, NodeCause, StartError,
 };
-use tokio_actors::{
+use beamless::{
     Actor, ActorContext, ActorError, ActorExt, ActorHandle, ActorResult, ActorSystem, RestartType,
     ShutdownPolicy, StopOutcome, StopReason, SubtreeEnd, SystemConfig,
 };
+use tokio::sync::{mpsc, oneshot, Mutex};
 
 /// The tests share the default system, where every controller runs.
 static SERIAL: Mutex<()> = Mutex::const_new(());
@@ -38,7 +38,7 @@ async fn within<F: Future>(what: &str, fut: F) -> F::Output {
 /// Waits until `name` reads `Loaded`, the documented way to wait for a held
 /// application's release.
 async fn released(apps: &Applications, name: &str) {
-    let held = |rows: Vec<tokio_actors::application::AppInfo>| {
+    let held = |rows: Vec<beamless::application::AppInfo>| {
         rows.iter()
             .any(|r| r.name == name && r.state != AppState::Loaded)
     };
@@ -360,7 +360,7 @@ async fn shared_stop_waits_for_the_subtree() {
         child: Some(child_tx),
         drop_gate: None,
     };
-    let supervised = tokio_actors::SupervisionConfig::one_for_one();
+    let supervised = beamless::SupervisionConfig::one_for_one();
     let top = top
         .spawn()
         .on_system(&system)
@@ -436,7 +436,7 @@ async fn own_release_waits_for_every_incarnation() {
 
 #[cfg(feature = "telemetry")]
 /// The ids of the controllers the default system lists.
-fn controllers() -> Vec<tokio_actors::ActorId> {
+fn controllers() -> Vec<beamless::ActorId> {
     let rows = ActorSystem::default().snapshot();
     let found = rows.iter().filter(|r| r.type_name.ends_with("Controller"));
     found.map(|r| r.actor.id().clone()).collect()
@@ -446,7 +446,7 @@ fn controllers() -> Vec<tokio_actors::ActorId> {
 /// Spawns a controller and names it: the one the default system lists after
 /// the spawn and not before it. A controller of an earlier test may still be
 /// listed while its runtime ends, so a type name alone does not name this one.
-async fn spawn_named() -> (Applications, tokio_actors::ActorId) {
+async fn spawn_named() -> (Applications, beamless::ActorId) {
     let before = controllers();
     let apps = Applications::spawn().await.unwrap();
     let id = controllers().into_iter().find(|id| !before.contains(id));

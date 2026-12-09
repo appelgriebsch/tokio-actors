@@ -84,7 +84,7 @@ impl ActorSystem {
         {
             static ONCE: std::sync::Once = std::sync::Once::new();
             ONCE.call_once(|| {
-                caught_log!(warn, target: "tokio_actors::system",
+                caught_log!(warn, target: "beamless::system",
                     "panic = \"abort\": actor panics terminate the process; panic capture and crash-visible supervision are unavailable"
                 );
             });

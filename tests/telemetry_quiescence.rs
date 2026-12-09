@@ -12,12 +12,12 @@ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
-use tokio::sync::Notify;
-use tokio::time::{sleep, timeout, Instant};
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorResult, ActorSystem, SystemConfig,
 };
+use tokio::sync::Notify;
+use tokio::time::{sleep, timeout, Instant};
 
 const BOUND: Duration = Duration::from_secs(30);
 

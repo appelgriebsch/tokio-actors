@@ -14,13 +14,13 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::sync::Notify;
-use tokio::time::{sleep, timeout, Instant};
-use tokio_actors::telemetry::{ActorRecord, EventKind, KindSet};
-use tokio_actors::{
+use beamless::telemetry::{ActorRecord, EventKind, KindSet};
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorResult, ActorStatus, ActorSystem, SystemConfig,
 };
+use tokio::sync::Notify;
+use tokio::time::{sleep, timeout, Instant};
 
 const BOUND: Duration = Duration::from_secs(30);
 

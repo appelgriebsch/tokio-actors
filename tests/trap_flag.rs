@@ -7,7 +7,7 @@
 
 use tokio::time::sleep;
 
-use tokio_actors::{ActorError, ActorHandle, DownReason, LinkExit, RestartType, StopReason};
+use beamless::{ActorError, ActorHandle, DownReason, LinkExit, RestartType, StopReason};
 
 mod common;
 #[path = "common/link_node.rs"]

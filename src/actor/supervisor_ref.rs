@@ -67,7 +67,7 @@ use crate::types::{ActorId, ChildCounts, ChildInfo, StopReason};
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, SupervisorRef,
 /// };
@@ -144,7 +144,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -201,7 +201,7 @@ impl<S: Actor> SupervisorRef<S> {
     /// # Examples
     /// ```rust
     /// use std::time::Duration;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -316,7 +316,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, RestartType, SupervisorRef,
     /// };
@@ -365,7 +365,7 @@ impl<S: Actor> SupervisorRef<S> {
     /// use std::sync::Arc;
     /// use tokio::sync::mpsc;
     /// use tokio::task::JoinHandle;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorError, ActorResult, StopReason, SupervisorRef,
     /// };
@@ -537,7 +537,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -597,7 +597,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -654,7 +654,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef, SupervisorRefError, SupervisionError,
     /// };
@@ -714,7 +714,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -776,7 +776,7 @@ impl<S: Actor> SupervisorRef<S> {
     /// # Examples
     /// ```rust
     /// use std::time::Duration;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };
@@ -838,7 +838,7 @@ impl<S: Actor> SupervisorRef<S> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, SupervisorRef,
     /// };

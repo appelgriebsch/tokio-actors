@@ -6,11 +6,11 @@ use std::time::Duration;
 use tokio::sync::{mpsc, oneshot};
 use tokio::time::timeout;
 
-use tokio_actors::event::{
+use beamless::event::{
     BoxedHandler, EventError, EventHandler, EventManager, EventManagerRef, Handled, HandlerExit,
     HandlerId, Removed,
 };
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };

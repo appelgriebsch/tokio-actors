@@ -1,4 +1,4 @@
-//! Error types surfaced by the Tokio Actors runtime.
+//! Error types surfaced by the Beamless runtime.
 
 use thiserror::Error;
 
@@ -371,7 +371,7 @@ pub enum TimerError {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, MonitorError, StopReason,
 /// };
@@ -421,7 +421,7 @@ pub enum MonitorError {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorHandle, ActorResult, RequestError,
 /// };
@@ -481,7 +481,7 @@ pub enum RequestError {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, LinkError, StopReason,
 /// };
@@ -547,7 +547,7 @@ pub enum ExitError {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::AliasError;
+/// use beamless::AliasError;
 ///
 /// assert_eq!(AliasError::Inactive.to_string(), "the alias has ended");
 /// ```
@@ -656,7 +656,7 @@ pub enum SupervisionError {
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     ActorResult, StopReason, SupervisorRef, SupervisorRefError,
 /// };

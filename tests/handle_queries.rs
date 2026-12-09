@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, ActorSystem,
 };

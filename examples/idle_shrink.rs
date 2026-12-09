@@ -2,11 +2,11 @@
 
 use std::time::Duration;
 
+use beamless::actor::context::ActorContext;
+use beamless::actor::{Actor, ActorExt};
+use beamless::ActorResult;
 use tokio::sync::mpsc;
 use tokio::time::timeout;
-use tokio_actors::actor::context::ActorContext;
-use tokio_actors::actor::{Actor, ActorExt};
-use tokio_actors::ActorResult;
 
 /// How long the example waits for any one notice before it gives up.
 const BOUND: Duration = Duration::from_secs(20);

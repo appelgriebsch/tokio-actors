@@ -11,7 +11,7 @@ use std::time::Duration;
 
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorSystem, Alias, AliasOptions, AskError, Behavior,
     BehaviorActor, BehaviorContext, Next, RequestReply, StopReason,

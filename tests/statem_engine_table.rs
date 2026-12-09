@@ -2,11 +2,11 @@
 
 use std::time::Duration;
 
-use tokio_actors::statem::{
+use beamless::statem::{
     EnterContext, Fired, Harness, ReplyTo, StateMachine, StatemContext, StatemEvent, Step,
     TimeoutId, Transition,
 };
-use tokio_actors::StopReason;
+use beamless::StopReason;
 
 #[rustfmt::skip]
 enum Ev { Move(u8), Hold(u8), Tag(u8), Ins(u8), MoveIns(u8, u8), Arm, Zero, Cancel, Flood(u8), Stop, StopKill, Repeat, Fwd(ReplyTo<u16>) }

@@ -11,12 +11,12 @@
 
 use std::time::Duration;
 
-use tokio::sync::mpsc::{self, UnboundedReceiver, UnboundedSender};
-use tokio::time::timeout;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{
     ActorError, ActorResult, ActorSystem, RestartType, StopReason, SupervisionConfig, SupervisorRef,
 };
+use tokio::sync::mpsc::{self, UnboundedReceiver, UnboundedSender};
+use tokio::time::timeout;
 
 const WAIT: Duration = Duration::from_secs(20);
 const WORKER: &str = "side-child-worker";

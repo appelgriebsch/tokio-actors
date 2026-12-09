@@ -2,7 +2,7 @@
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, ActorSystem, Shutdown, StopReason,
 };
@@ -341,8 +341,8 @@ async fn pre_stop_panic_is_not_masked_by_a_cancelled_raised_meanwhile() {
 use std::sync::atomic::AtomicU64;
 use std::time::Duration;
 
+use beamless::{ActorError, ActorHandle, ChildEvent, RestartType, SendError};
 use tokio::time::{sleep, timeout, Instant};
-use tokio_actors::{ActorError, ActorHandle, ChildEvent, RestartType, SendError};
 
 mod common;
 
@@ -720,8 +720,8 @@ enum BombedMsg {
     Stream,
 }
 
-impl From<tokio_actors::StreamEvent<()>> for BombedMsg {
-    fn from(_: tokio_actors::StreamEvent<()>) -> Self {
+impl From<beamless::StreamEvent<()>> for BombedMsg {
+    fn from(_: beamless::StreamEvent<()>) -> Self {
         BombedMsg::Stream
     }
 }

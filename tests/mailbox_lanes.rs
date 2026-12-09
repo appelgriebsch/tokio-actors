@@ -12,12 +12,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::sync::Notify;
-use tokio::time::timeout;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorHandle, ActorResult, AskError, StopReason, TrySendError,
 };
+use tokio::sync::Notify;
+use tokio::time::timeout;
 
 /// The longest a wait may take; it only limits how long a real hang takes to
 /// report.

@@ -16,7 +16,7 @@ use std::time::Duration;
 
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorSystem, StopOutcome, StopReason,
 };
@@ -143,7 +143,7 @@ fn row_on_its_own_runtime(feed_reaper: bool, hold: bool) -> Left {
 #[cfg(feature = "tracing")]
 #[test]
 fn a_dropped_systems_sweep_does_not_become_the_sweep_of_a_later_system_of_its_name() {
-    use tokio_actors::SystemConfig;
+    use beamless::SystemConfig;
 
     let rt = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)

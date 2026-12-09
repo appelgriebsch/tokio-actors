@@ -37,7 +37,7 @@ const SPENT: u8 = 2;
 ///
 /// # Examples
 /// ```rust
-/// use tokio_actors::AliasOptions;
+/// use beamless::AliasOptions;
 ///
 /// let options = AliasOptions { reply: true, ..AliasOptions::default() };
 /// assert!(options.reply && !options.priority);
@@ -171,7 +171,7 @@ impl AliasShared {
 /// # Examples
 /// ```rust
 /// use tokio::sync::oneshot;
-/// use tokio_actors::{
+/// use beamless::{
 ///     actor::{context::ActorContext, Actor, ActorExt},
 ///     Alias, AliasError, AliasOptions, ActorResult,
 /// };
@@ -280,7 +280,7 @@ impl<A: Actor> Alias<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Alias, AliasOptions,
     /// };

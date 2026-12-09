@@ -1,7 +1,7 @@
 //! A handle in a log shows who it addresses and nothing of its internals,
 //! and printing one never asks the actor type to be `Debug`.
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorSystem,
 };

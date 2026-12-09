@@ -15,10 +15,8 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::telemetry::{
-    Delivery, EventKind, KindSet, LongQueue, MonitorConfig, TelemetryEvent,
-};
-use tokio_actors::{
+use beamless::telemetry::{Delivery, EventKind, KindSet, LongQueue, MonitorConfig, TelemetryEvent};
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, ActorSystem, StopReason,
 };
@@ -178,8 +176,8 @@ async fn next_backlog(rx: &mut mpsc::UnboundedReceiver<Told>) -> (u64, bool, usi
 /// `entered`; the handler sees every edge a look finds, so its report is the
 /// handshake that a look found that edge.
 async fn saw(
-    seen: &mut mpsc::UnboundedReceiver<(tokio_actors::ActorId, bool, usize)>,
-    who: &tokio_actors::ActorId,
+    seen: &mut mpsc::UnboundedReceiver<(beamless::ActorId, bool, usize)>,
+    who: &beamless::ActorId,
     entered: bool,
 ) -> usize {
     loop {
@@ -197,7 +195,7 @@ async fn saw(
 /// and its length.
 async fn next_backlog_named(
     rx: &mut mpsc::UnboundedReceiver<Told>,
-) -> (tokio_actors::ActorId, bool, usize) {
+) -> (beamless::ActorId, bool, usize) {
     loop {
         let event = timeout(BOUND, rx.recv())
             .await
@@ -296,7 +294,7 @@ fn a_stuck_turn_is_reported_once_at_the_smallest_threshold() {
             gate: parked_gate.clone(),
         }
         .spawn()
-        .with_config(tokio_actors::ActorConfig::default().with_mailbox_capacity(1))
+        .with_config(beamless::ActorConfig::default().with_mailbox_capacity(1))
         .on_system(&sys)
         .await
         .unwrap();
@@ -356,7 +354,7 @@ fn a_stuck_turn_is_reported_once_at_the_smallest_threshold() {
                     assert_eq!(actor.id(), held.id());
                     stuck += 1;
                 }
-                TelemetryEvent::Notice(tokio_actors::telemetry::SubscriptionNotice::Overflow {
+                TelemetryEvent::Notice(beamless::telemetry::SubscriptionNotice::Overflow {
                     missed: count,
                 }) => missed = *count,
                 other => panic!("unexpected {other:?}"),

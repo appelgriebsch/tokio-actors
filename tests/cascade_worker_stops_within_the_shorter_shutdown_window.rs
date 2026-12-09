@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use tokio::time::{timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, ActorSystem, RestartType, Shutdown, StopReason,
 };

@@ -10,11 +10,11 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::statem::{
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::statem::{
     Fired, Harness, StateMachine, StatemContext, StatemEvent, Step, TimeoutId, Transition,
 };
-use tokio_actors::{ActorError, ActorResult, StopReason};
+use beamless::{ActorError, ActorResult, StopReason};
 
 type Key = &'static str;
 

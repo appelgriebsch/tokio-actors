@@ -6,8 +6,8 @@
 
 use std::path::PathBuf;
 
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorError, ActorResult, StopReason};
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorError, ActorResult, StopReason};
 
 enum Msg {
     Load(PathBuf),

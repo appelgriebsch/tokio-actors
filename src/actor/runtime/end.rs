@@ -563,7 +563,7 @@ impl<A: Actor> End<A> {
                 // stays out of this task, which ends with the reason it has.
                 Err(err) => {
                     #[cfg(feature = "tracing")]
-                    caught_log!(warn, target: "tokio_actors::actor::runtime",
+                    caught_log!(warn, target: "beamless::actor::runtime",
                         actor_id = %owner,
                         actor_name = fields.name(),
                         incarnation = fields.incarnation(),
@@ -619,7 +619,7 @@ impl<A: Actor> End<A> {
         #[cfg(feature = "tracing")]
         if let Some(payload) = &late_panic {
             let ended_with = cause.unwrap_or(&self.stop_reason);
-            caught_log!(warn, target: "tokio_actors::actor::runtime",
+            caught_log!(warn, target: "beamless::actor::runtime",
                 actor_id = %owner,
                 actor_name = fields.name(),
                 incarnation = fields.incarnation(),
@@ -646,7 +646,7 @@ impl<A: Actor> End<A> {
         #[cfg(feature = "tracing")]
         {
             reports::crash_log(crash, owner, fields, &self.stop_reason);
-            caught_log!(info, target: "tokio_actors::actor::runtime",
+            caught_log!(info, target: "beamless::actor::runtime",
                 actor_id = %owner,
                 actor_name = fields.name(),
                 incarnation = fields.incarnation(),
@@ -859,7 +859,7 @@ fn end_drop_panicked(
     #[cfg(feature = "tracing")]
     {
         let fields = crate::telemetry::log_fields(record, None);
-        caught_log!(warn, target: "tokio_actors::actor::runtime",
+        caught_log!(warn, target: "beamless::actor::runtime",
             actor_id = %actor_id,
             actor_name = fields.name(),
             incarnation = fields.incarnation(),

@@ -1,8 +1,8 @@
-use tokio::time::Duration;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, MissPolicy, StopReason, TimerError,
 };
+use tokio::time::Duration;
 
 mod common;
 
@@ -31,7 +31,7 @@ async fn zero_interval_is_rejected_at_registration() {
     }
 
     enum ZeroResp {
-        Registered(Result<tokio_actors::RecurringId, TimerError>),
+        Registered(Result<beamless::RecurringId, TimerError>),
         Pong,
     }
 
@@ -108,14 +108,14 @@ async fn zero_interval_is_rejected_at_registration() {
 
 mod catch_up_pacing {
     use super::common;
+    use beamless::{
+        actor::{context::ActorContext, Actor, ActorExt},
+        ActorConfig, ActorHandle, ActorResult, MissPolicy,
+    };
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
     use tokio::sync::watch;
     use tokio::time::{advance, Duration, Instant};
-    use tokio_actors::{
-        actor::{context::ActorContext, Actor, ActorExt},
-        ActorConfig, ActorHandle, ActorResult, MissPolicy,
-    };
 
     const INTERVAL: Duration = Duration::from_millis(10);
     const INTERVALS: usize = 10;

@@ -1,8 +1,8 @@
-use tokio::time::Duration;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorResult, StopReason,
 };
+use tokio::time::Duration;
 
 #[derive(Default)]
 struct Heartbeat {

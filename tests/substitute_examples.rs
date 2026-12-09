@@ -51,7 +51,7 @@ async fn idle_shrink() {
 #[cfg(feature = "telemetry")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn flood_guard() {
-    use tokio_actors::StopReason;
+    use beamless::StopReason;
 
     let out = timeout(Duration::from_secs(30), flood_guard::run())
         .await

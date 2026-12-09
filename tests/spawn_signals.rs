@@ -5,7 +5,7 @@
 //! Every test drives real actors. An `Owner` spawns a `Kid` through the form a
 //! row names and logs every notice that reaches its `handle`; the test reads
 //! the spawn's answer and the log. The rows run on both runtime flavors
-//! (`TOKIO_ACTORS_TEST_FLAVOR=current_thread` selects the single-threaded one).
+//! (`BEAMLESS_TEST_FLAVOR=current_thread` selects the single-threaded one).
 //!
 //! Erlang/OTP: `spawn_monitor/1` and `spawn_link/1` (erlang.erl, OTP-28.3.1).
 
@@ -18,7 +18,7 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::{sleep, timeout};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorResult, ActorSystem, Down, DownReason, LinkExit, MonitorId,
     RestartType, SpawnError, StopReason,

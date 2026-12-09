@@ -117,7 +117,7 @@ fn new_changes(builder: &mut tokio::runtime::Builder) -> Installed {
 }
 
 /// Runs `body` on a Tokio runtime whose flavor is chosen by the
-/// `TOKIO_ACTORS_TEST_FLAVOR` environment variable: `current_thread`
+/// `BEAMLESS_TEST_FLAVOR` environment variable: `current_thread`
 /// selects a single-threaded runtime, anything else (or unset) selects a
 /// multi-threaded runtime with `workers` worker threads (0 = Tokio's default).
 pub fn run<F: Future<Output = ()>>(workers: usize, body: F) {
@@ -130,9 +130,9 @@ pub fn run<F: Future<Output = ()>>(workers: usize, body: F) {
     runtime.block_on(body);
 }
 
-/// The builder of the flavor `TOKIO_ACTORS_TEST_FLAVOR` selects.
+/// The builder of the flavor `BEAMLESS_TEST_FLAVOR` selects.
 fn flavor_builder(workers: usize) -> tokio::runtime::Builder {
-    if std::env::var("TOKIO_ACTORS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
+    if std::env::var("BEAMLESS_TEST_FLAVOR").as_deref() == Ok("current_thread") {
         tokio::runtime::Builder::new_current_thread()
     } else {
         let mut builder = tokio::runtime::Builder::new_multi_thread();
@@ -205,7 +205,7 @@ pub fn run_paused<F: Future<Output = ()>>(body: F) {
 }
 
 /// The environment variable that marks a child process of a test binary.
-const CHILD_PROCESS: &str = "TOKIO_ACTORS_TEST_CHILD";
+const CHILD_PROCESS: &str = "BEAMLESS_TEST_CHILD";
 
 /// Runs the test `name` (its full path inside its test binary) alone in a
 /// child process of this test binary, and asserts the child exited

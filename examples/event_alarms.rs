@@ -1,7 +1,7 @@
 //! An alarm manager with two handlers, one of which is removed.
 
-use tokio_actors::event::{EventHandler, EventManager, EventManagerRef, Handled};
-use tokio_actors::ActorExt;
+use beamless::event::{EventHandler, EventManager, EventManagerRef, Handled};
+use beamless::ActorExt;
 
 struct Count(u32);
 

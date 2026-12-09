@@ -4,12 +4,12 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use tokio::runtime::{Builder, Runtime};
-use tokio::sync::Notify;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };
+use tokio::runtime::{Builder, Runtime};
+use tokio::sync::Notify;
 
 fn without_timers() -> Runtime {
     Builder::new_current_thread().build().unwrap()

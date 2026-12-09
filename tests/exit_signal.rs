@@ -6,7 +6,7 @@
 //! Every test drives real actors. A `Peer` can be hung inside a handler,
 //! trap exit signals, and send an exit signal to a handle, an id, a name or
 //! itself; it logs every `on_stopped` it runs. Each test runs on the flavor
-//! `TOKIO_ACTORS_TEST_FLAVOR` selects.
+//! `BEAMLESS_TEST_FLAVOR` selects.
 
 use std::future::Future;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -16,7 +16,7 @@ use std::time::Duration;
 use tokio::sync::{oneshot, Notify};
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorId, ActorResult, ActorSystem, Alias, AliasOptions,
     AskError, LinkExit, RestartType, Shutdown, StopReason,

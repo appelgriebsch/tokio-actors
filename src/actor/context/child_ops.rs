@@ -407,7 +407,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust,no_run
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, StopChildOutcome,
     /// };
@@ -473,7 +473,7 @@ impl<A: Actor> ActorContext<A> {
     ///
     /// # Examples
     /// ```rust,no_run
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult,
     /// };

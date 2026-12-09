@@ -11,7 +11,7 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Semaphore};
 use tokio::time::{sleep, timeout};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorHandle, ActorResult, Down, MonitorId, StopReason,
 };
@@ -264,10 +264,7 @@ fn a_flushed_notice_whose_drop_panics_fails_the_actor() {
             }
             let reason = within("the watcher to end", w.wait_stopped()).await;
             assert!(
-                matches!(
-                    reason,
-                    StopReason::Failure(tokio_actors::ActorError::Panic(_))
-                ),
+                matches!(reason, StopReason::Failure(beamless::ActorError::Panic(_))),
                 "{reason:?}"
             );
             return;

@@ -70,7 +70,7 @@ impl ActorSystem {
     ///
     /// # Examples
     /// ```rust,no_run
-    /// use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, ActorSystem};
+    /// use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, ActorSystem};
     ///
     /// #[derive(Default)]
     /// struct Counter(i64);
@@ -105,7 +105,7 @@ impl ActorSystem {
     ///
     /// ```rust
     /// use std::collections::HashMap;
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorId, ActorResult, ActorSystem,
     /// };
@@ -264,7 +264,7 @@ impl ActorSystem {
     /// of live tasks, so a statistics view is the two read together.
     ///
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, ActorSystem,
     /// };
@@ -323,7 +323,7 @@ impl ActorSystem {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, ActorSystem, SubtreeEnd,
     /// };

@@ -10,7 +10,7 @@
     allow(rustdoc::broken_intra_doc_links)
 )]
 #![cfg_attr(test, allow(dead_code))]
-//! Tokio Actors is a Tokio-native actor framework for building
+//! Beamless is a Tokio-native actor framework for building
 //! hierarchical systems with strongly-typed mailboxes, timers, and supervision.
 //!
 //! # Overview
@@ -45,7 +45,7 @@
 //! the recommended way to manage their lifetimes here.
 //!
 //! ```rust,no_run
-//! use tokio_actors::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};
+//! use beamless::{actor::{Actor, ActorExt, context::ActorContext}, ActorResult, StopReason};
 //!
 //! #[derive(Default)]
 //! struct Counter(i64);
@@ -81,7 +81,7 @@
 /// `std::process::exit`: no actor runs `on_stopped` and no supervisor is told.
 ///
 /// To refuse such a build, assert it in your own crate:
-/// `const _: () = assert!(tokio_actors::PANIC_CAPTURE_AVAILABLE);`
+/// `const _: () = assert!(beamless::PANIC_CAPTURE_AVAILABLE);`
 pub const PANIC_CAPTURE_AVAILABLE: bool = cfg!(panic = "unwind");
 
 /// Writes one log line through `tracing` (with the `tracing` feature; a

@@ -5,11 +5,11 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::sync::Notify;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopReason,
 };
+use tokio::sync::Notify;
 
 struct Gate {
     entered: Arc<Notify>,
@@ -50,7 +50,7 @@ struct Rig {
     release: Arc<Notify>,
     asked: Arc<Mutex<Vec<StopReason>>>,
     saw: Arc<Mutex<Option<StopReason>>>,
-    handle: tokio_actors::ActorHandle<Gate>,
+    handle: beamless::ActorHandle<Gate>,
 }
 
 async fn rig(veto_graceful: bool) -> Rig {

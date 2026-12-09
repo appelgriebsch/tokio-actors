@@ -50,18 +50,18 @@ mod checks {
     use std::task::{Context, Poll, Waker};
     use std::time::{Duration, Instant};
 
-    use tokio::runtime::{Builder, Runtime};
-    use tokio::sync::mpsc::{unbounded_channel, UnboundedReceiver};
-    use tokio::time::timeout;
-    use tokio_actors::{
+    use beamless::{
         actor::{context::ActorContext, Actor, ActorExt},
         ActorError, ActorResult, ActorStatus, ActorSystem, ChildEvent, RestartType, Shutdown,
         SpawnError, StopReason, SubtreeObserver, SupervisionAction, SupervisionConfig,
         PANIC_CAPTURE_AVAILABLE,
     };
+    use tokio::runtime::{Builder, Runtime};
+    use tokio::sync::mpsc::{unbounded_channel, UnboundedReceiver};
+    use tokio::time::timeout;
 
     /// Names the case a child process runs.
-    const CASE_VAR: &str = "TOKIO_ACTORS_ABORT_PROFILE_CASE";
+    const CASE_VAR: &str = "BEAMLESS_ABORT_PROFILE_CASE";
     /// How long the parent waits for a child before it stops it, and for a
     /// case that runs in this process before it fails it.
     const CHILD_BOUND: Duration = Duration::from_secs(90);
@@ -719,7 +719,7 @@ mod checks {
             let victim = system
                 .get::<Victim>("victim")
                 .ok_or("the victim is not registered")?;
-            let refused = |err: tokio_actors::sys::SysError| format!("the call was refused: {err}");
+            let refused = |err: beamless::sys::SysError| format!("the call was refused: {err}");
             match action {
                 Action::Send(trigger) => victim
                     .notify(trigger)

@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, StopOutcome, StopReason,
 };

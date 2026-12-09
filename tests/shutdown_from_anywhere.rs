@@ -10,8 +10,8 @@ use std::time::Duration;
 use tokio::sync::oneshot;
 use tokio::time::timeout;
 
-use tokio_actors::error::SpawnError;
-use tokio_actors::{
+use beamless::error::SpawnError;
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ActorStatus, ActorSystem, ShutdownPolicy, SystemConfig,
 };
@@ -109,7 +109,7 @@ impl Actor for Caller {
 async fn stuck_root(
     sys: &Arc<ActorSystem>,
     name: &str,
-) -> tokio_actors::actor::handle::ActorHandle<Stuck> {
+) -> beamless::actor::handle::ActorHandle<Stuck> {
     let (tx, rx) = oneshot::channel();
     let handle = Stuck { entered: Some(tx) }
         .spawn()

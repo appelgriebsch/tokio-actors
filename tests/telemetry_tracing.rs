@@ -2,7 +2,7 @@
 //! The `tracing` output of a system names its actor. Every actor-scoped log
 //! statement the crate can trigger carries the actor's id, name, incarnation
 //! and system as fields. The report of a child that ended unexpectedly while
-//! its supervisor stopped it is an error on the `tokio_actors::supervisor`
+//! its supervisor stopped it is an error on the `beamless::supervisor`
 //! target. The per-incarnation span is created only when a subscriber is
 //! interested in it at the spawn, has no parent, and is entered on every poll
 //! of the actor's task, so an event written after an await carries it.
@@ -22,7 +22,7 @@ use tracing::field::{Field, Visit};
 use tracing::subscriber::Interest;
 use tracing::{span, Event, Level, Metadata, Subscriber};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorResult, ActorSystem, RestartType, StopReason, StreamEvent,
     SystemConfig,
@@ -591,7 +591,7 @@ fn every_actor_scoped_statement_carries_the_identity_fields_and_its_level() {
             label: "child ended unexpectedly",
             text: "ended unexpectedly",
             level: Level::ERROR,
-            target: Some("tokio_actors::supervisor"),
+            target: Some("beamless::supervisor"),
             key: "supervisor",
             required: &["supervisor", "child", "incarnation", "reason"],
             run: child_ended_unexpectedly,

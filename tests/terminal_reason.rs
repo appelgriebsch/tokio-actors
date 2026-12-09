@@ -17,7 +17,7 @@ use std::time::Duration;
 
 use tokio::time::{sleep, timeout, Instant};
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorError, ActorHandle, ActorId, ActorResult, ActorSystem, AskError, ChildEvent, RestartType,
     SendError, Shutdown, SpawnError, StopOutcome, StopReason,
@@ -1003,7 +1003,7 @@ impl Drop for Unpolled {
     fn drop(&mut self) {
         if let Some((handle, system)) = self.view.lookup.lock().unwrap().as_ref() {
             self.view.ended_at_drop.store(
-                handle.status() == tokio_actors::ActorStatus::Stopped,
+                handle.status() == beamless::ActorStatus::Stopped,
                 Ordering::SeqCst,
             );
             self.view.registered_at_drop.store(
@@ -1058,7 +1058,7 @@ fn drop_the_runtime_before_the_first_poll(runtime: tokio::runtime::Runtime, coun
         );
         assert_eq!(
             handle.status(),
-            tokio_actors::ActorStatus::Stopped,
+            beamless::ActorStatus::Stopped,
             "the plane ends once the runtime is gone"
         );
         assert!(

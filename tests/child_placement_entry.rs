@@ -17,11 +17,11 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::task::{Context, Poll, Waker};
 use std::time::{Duration, Instant};
 
-use tokio::runtime::{Builder, Handle, Runtime};
-use tokio_actors::{
+use beamless::{
     actor::context::ActorContext, Actor, ActorExt, ActorHandle, ActorResult, ActorSystem,
     ChildEvent, SpawnError, StopReason, SupervisionAction, SupervisionConfig,
 };
+use tokio::runtime::{Builder, Handle, Runtime};
 
 /// The longest a wait for a condition may take. It only limits how long a real
 /// hang takes to report; a slow host must not read as one.

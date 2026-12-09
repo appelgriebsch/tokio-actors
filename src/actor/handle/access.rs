@@ -147,7 +147,7 @@ impl<A: Actor> ActorHandle<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult};
+    /// use beamless::{actor::{context::ActorContext, Actor, ActorExt}, ActorResult};
     ///
     /// struct Idle;
     ///

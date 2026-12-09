@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use tokio::time::sleep;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorResult, ChildEvent, RestartType, Shutdown, StopReason, SupervisionConfig,
 };
@@ -36,7 +36,7 @@ impl Actor for UnstableWorker {
         self.processed += 1;
         if self.processed >= 3 {
             println!("  Worker: crashing on message #{}", self.processed);
-            return Err(tokio_actors::ActorError::user("simulated crash"));
+            return Err(beamless::ActorError::user("simulated crash"));
         }
         println!("  Worker: processed message #{}", self.processed);
         Ok(format!("done-{}", self.processed))
@@ -110,7 +110,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // --- Round 1: send 3 messages, worker crashes on #3 ---
     println!("--- Round 1: sending work (worker crashes on #3) ---\n");
-    let sys = tokio_actors::ActorSystem::default();
+    let sys = beamless::ActorSystem::default();
     for i in 1..=3 {
         if let Some(worker) = sys.get::<UnstableWorker>("worker") {
             match worker.send(WorkerMsg::DoWork).await {

@@ -733,7 +733,7 @@ pub(super) fn log_discarded_answer(
 ) {
     #[cfg(feature = "tracing")]
     if let Some(panic) = &panic {
-        caught_log!(warn, target: "tokio_actors::actor::runtime",
+        caught_log!(warn, target: "beamless::actor::runtime",
             actor_id = %owner,
             panic = %crate::telemetry::log_fields(record, None).panic_text(panic),
             "dropping an answer a newer one replaced panicked; the panic is contained"

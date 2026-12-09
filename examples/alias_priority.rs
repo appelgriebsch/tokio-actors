@@ -3,9 +3,9 @@
 //! arrive. The gate sends the handle's on the ordinary mailbox, so only the
 //! alias's reaches the priority lane and is handled first.
 
+use beamless::actor::{context::ActorContext, Actor, ActorExt};
+use beamless::{ActorConfig, ActorResult, Alias, AliasOptions};
 use tokio::sync::oneshot;
-use tokio_actors::actor::{context::ActorContext, Actor, ActorExt};
-use tokio_actors::{ActorConfig, ActorResult, Alias, AliasOptions};
 
 enum Msg {
     /// Makes a priority alias and hands it to the caller.

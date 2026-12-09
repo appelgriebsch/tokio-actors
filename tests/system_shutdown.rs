@@ -25,14 +25,14 @@ use std::time::Duration;
 
 mod common;
 
-use tokio::sync::{oneshot, Notify};
-use tokio::time::Instant;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorId, ActorResult, ActorStatus, ActorSystem,
     ChildEvent, RestartType, Shutdown, ShutdownPolicy, ShutdownReport, SpawnError, StopOutcome,
     StopReason, SupervisionAction, SystemConfig,
 };
+use tokio::sync::{oneshot, Notify};
+use tokio::time::Instant;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -851,7 +851,7 @@ impl Actor for Parked {
 
 /// A `Lingering` root on its own runtime, and the flags that drive it.
 struct WindowRoot {
-    handle: tokio_actors::ActorHandle<Lingering>,
+    handle: beamless::ActorHandle<Lingering>,
     in_pre_stop: Arc<tokio::sync::Notify>,
     accept: Arc<tokio::sync::Notify>,
     entered: Arc<tokio::sync::Notify>,
@@ -950,7 +950,7 @@ impl WindowRoot {
             return false;
         }
         assert!(!self.handle.is_alive());
-        assert_eq!(self.handle.status(), tokio_actors::ActorStatus::Stopping);
+        assert_eq!(self.handle.status(), beamless::ActorStatus::Stopping);
         true
     }
 }

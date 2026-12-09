@@ -96,7 +96,7 @@ where
         Err(payload) => {
             let _ = payload_into_string(payload);
             #[cfg(feature = "tracing")]
-            caught_log!(warn, target: "tokio_actors::telemetry::monitor",
+            caught_log!(warn, target: "beamless::telemetry::monitor",
                 actor_id = %handle.id(),
                 "the map of the system monitor panicked; the monitor ends"
             );

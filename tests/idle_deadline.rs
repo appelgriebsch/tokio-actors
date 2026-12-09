@@ -11,13 +11,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tokio::runtime::Builder;
-use tokio::sync::oneshot;
-use tokio::time::Instant;
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorStatus, SpawnError, StopReason,
 };
+use tokio::runtime::Builder;
+use tokio::sync::oneshot;
+use tokio::time::Instant;
 
 fn ms(n: u64) -> Duration {
     Duration::from_millis(n)
@@ -434,9 +434,9 @@ enum CrowdMsg {
 struct Crowd {
     peer: ActorHandle<Peer>,
     silent: ActorHandle<Silent>,
-    scope: tokio_actors::PgScope,
+    scope: beamless::PgScope,
     log: Log,
-    alias: Option<tokio_actors::Alias<Crowd>>,
+    alias: Option<beamless::Alias<Crowd>>,
 }
 
 impl Actor for Crowd {
@@ -449,7 +449,7 @@ impl Actor for Crowd {
             .expect("the crowd is running");
         ctx.monitor_group(&self.scope, "crowd", |_| CrowdMsg::Other)
             .expect("the crowd is running");
-        self.alias = Some(ctx.alias(tokio_actors::AliasOptions::default()));
+        self.alias = Some(ctx.alias(beamless::AliasOptions::default()));
         ctx.request(&self.silent, (), |_| CrowdMsg::Other)
             .expect("the crowd is running");
         ctx.receive_timeout(ms(100), || CrowdMsg::Tick);
@@ -477,8 +477,8 @@ impl Actor for Crowd {
 /// runs.
 #[test]
 fn a_vetoed_stop_from_another_callback_does_not_drop_the_idle_hooks_continuation() {
+    use beamless::{ChildEvent, RestartType};
     use std::sync::atomic::{AtomicU32, Ordering};
-    use tokio_actors::{ChildEvent, RestartType};
 
     enum Say {
         Spawn(oneshot::Sender<ActorHandle<Leaf>>),

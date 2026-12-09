@@ -4,7 +4,7 @@
 //! send is touched.
 #![cfg(feature = "telemetry")]
 
-use tokio_actors::{ActorSystem, SystemConfig};
+use beamless::{ActorSystem, SystemConfig};
 
 /// A system starts with wait-cycle detection off, and on when its
 /// configuration says so.

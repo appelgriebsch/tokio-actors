@@ -29,7 +29,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::Notify;
 use tokio::time::timeout;
 
-use tokio_actors::{
+use beamless::{
     actor::{context::ActorContext, Actor, ActorExt},
     ActorConfig, ActorError, ActorHandle, ActorResult, ActorSystem, StopReason, SubtreeEnd,
     SubtreeObserver, SupervisionConfig,
@@ -322,7 +322,7 @@ fn an_observer_whose_waker_panics_still_answers_ended_once_the_subtree_is_gone()
                 .expect("the boss was registered");
             assert_eq!(
                 report.outcome,
-                tokio_actors::StopOutcome::Killed,
+                beamless::StopOutcome::Killed,
                 "round {round}: a waker that panicked changed how the boss ended"
             );
 

@@ -29,7 +29,7 @@ impl<A: Actor> Alias<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Alias, AliasOptions,
     /// };
@@ -81,7 +81,7 @@ impl<A: Actor> Alias<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Alias, AliasOptions,
     /// };
@@ -139,7 +139,7 @@ impl<A: Actor> Alias<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorConfig, ActorResult, Alias, AliasOptions,
     /// };
@@ -200,7 +200,7 @@ impl<A: Actor> Alias<A> {
     ///
     /// # Examples
     /// ```rust
-    /// use tokio_actors::{
+    /// use beamless::{
     ///     actor::{context::ActorContext, Actor, ActorExt},
     ///     ActorResult, Alias, AliasOptions,
     /// };
